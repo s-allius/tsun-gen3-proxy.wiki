@@ -7,3 +7,6 @@
 
 ## Energy Board
 ![TSUN_inverter_on_ha_energy_board](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/ec171d36-00b8-4daa-a770-71cb87f4d8f6")
+
+## MQTT Entities
+![mqtt_entities](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/f5e5230a-b685-4984-a9e9-f528c477d130)

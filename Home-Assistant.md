@@ -9,13 +9,13 @@
 ![TSUN_inverter_on_ha_energy_board](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/ec171d36-00b8-4daa-a770-71cb87f4d8f6)
 
 ## MQTT Devices
-![mqtt_entities](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/f5e5230a-b685-4984-a9e9-f528c477d130)
+![mqtt_devices](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/f5e5230a-b685-4984-a9e9-f528c477d130)
 
 ## MQTT Device Controller
-![Bild 17 10 23 um 22 10](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/10439d8d-f1d0-43e9-9c24-017781d0b87c)
+![mqtt_device_tsun_controller](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/10439d8d-f1d0-43e9-9c24-017781d0b87c)
 
 ## MQTT Device Inverter
-![Bild 17 10 23 um 22 13](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/03f6171d-162d-4400-81b0-a318d042b286)
+![mqtt_device_tsun_inverter](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/03f6171d-162d-4400-81b0-a318d042b286)
 
 ## MQTT Device Solar Module
-![Bild 17 10 23 um 20 40](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/5f592000-6872-4265-96f7-280aed32fa53)
+![mqtt_device_tsun_inverter_input](https://github.com/s-allius/tsun-gen3-proxy/assets/122395479/5f592000-6872-4265-96f7-280aed32fa53)

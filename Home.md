@@ -4,4 +4,5 @@ Welcome to the tsun-gen3-proxy wiki!
 Since the project is still quite young, this area is still under construction.
 ```
 
-Please ask questions in the [discussions](https://github.com/s-allius/tsun-gen3-proxy/discussions) area
+Content:
+* Home Assistant Screenshots

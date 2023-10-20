@@ -5,4 +5,4 @@ Since the project is still quite young, this area is still under construction.
 ```
 
 Content:
-* Home Assistant Screenshots
+* [Home Assistant Screenshots](https://github.com/s-allius/tsun-gen3-proxy/wiki/Home-Assistant#home-assistant-screenshots)

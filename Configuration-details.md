@@ -1,11 +1,13 @@
-## TSUN cloud
+# Proxy configuration
+## TOML config file
+### TSUN cloud
 keyword | type | mandatory/optional | description
 ---|---|---|---
 tsun.enabled | bool | | 
 tsun.host | string |
 tsun.port | int |
 
-## MQTT broker account
+### MQTT broker account
 keyword | type | mandatory/optional | description
 ---|---|---|---
 mqtt.host | string | | URL or IP address of the mqtt broker
@@ -13,7 +15,7 @@ mqtt.port | int | | port of the MQTT broker
 mqtt.user | string || user for MQTT access
 mqtt.passwd | string || password for MQTT access
 
-## home-assistant
+### home-assistant
 keyword | type | mandatory/optional | description
 ---|---|---|---
 ha.auto_conf_prefix | string | | MQTT prefix for subscribing for homeassistant status updates

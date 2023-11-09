@@ -1,0 +1,23 @@
+## TSUN cloud
+keyword | type | mandatory/optional | description
+---|---|---|---
+tsun.enabled | bool | | 
+tsun.host | string |
+tsun.port | int |
+
+## MQTT broker account
+keyword | type | mandatory/optional | description
+---|---|---|---
+mqtt.host | string | | URL or IP address of the mqtt broker
+mqtt.port | int | | port of the MQTT broker
+mqtt.user | string || user for MQTT access
+mqtt.passwd | string || password for MQTT access
+
+## home-assistant
+keyword | type | mandatory/optional | description
+---|---|---|---
+ha.auto_conf_prefix | string | | MQTT prefix for subscribing for homeassistant status updates
+ha.discovery_prefix | string | | MQTT prefix for discovery topic 
+ha.entity_prefix    | string | | MQTT topic prefix for publishing inverter values
+ha.proxy_node_id    | string | | MQTT node id, for the proxy_node_id
+ha.proxy_unique_id  | string | | MQTT unique id, to identify a proxy instance

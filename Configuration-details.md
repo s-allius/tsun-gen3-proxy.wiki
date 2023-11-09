@@ -24,14 +24,14 @@ ha.entity_prefix    | string | | MQTT topic prefix for publishing inverter value
 ha.proxy_node_id    | string | | MQTT node id, for the proxy_node_id
 ha.proxy_unique_id  | string | | MQTT unique id, to identify a proxy instance
 
-## Docker build arguments
+# Docker build arguments
 name | description
 ---|---
 SERVICE_NAME | name of the proxy, must not be changed
 VERSION | version string build from the git tag during container build
 LOG_LVL | 'DEBUG', 'INFO', 'WARN', set in container build
 
-## Docker compose environment variables
+# Docker compose environment variables
 name | description
 ---|---
 UID

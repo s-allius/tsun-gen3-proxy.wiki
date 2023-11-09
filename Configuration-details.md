@@ -23,3 +23,10 @@ ha.discovery_prefix | string | | MQTT prefix for discovery topic
 ha.entity_prefix    | string | | MQTT topic prefix for publishing inverter values
 ha.proxy_node_id    | string | | MQTT node id, for the proxy_node_id
 ha.proxy_unique_id  | string | | MQTT unique id, to identify a proxy instance
+
+## environment variables
+name | description
+---|---
+SERVICE_NAME | name of the proxy
+VERSION | version string of the running proxy
+LOG_LVL | 'DEBUG', 'INFO', 'WARN'

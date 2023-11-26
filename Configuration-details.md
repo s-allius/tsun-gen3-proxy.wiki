@@ -27,16 +27,16 @@ ha.proxy_unique_id  | string | | MQTT unique id, to identify a proxy instance
 # Docker build arguments
 name | description
 ---|---
-environment | 'dev' or 'production';<br>for production we remove unused commands from the container to reduce the attack surface
+environment | `dev` or `production`;<br>for production we remove unused commands from the container to reduce the attack surface
 SERVICE_NAME | name of the proxy, must not be changed
 VERSION | version string build from the git tag during container build
-LOG_LVL | 'DEBUG', 'INFO', 'WARN', set in container build
+LOG_LVL | `DEBUG`, `INFO`, `WARN`, set in container build
 
 # Docker compose environment variables
 name | description
 ---|---
-UID
-GID
-DNS1
-DNS2
+UID | user id for the proxy
+GID | group id for the proxy
+DNS1 | defines which DNS server the proxy use
+DNS2 | defines a backup DNS server for the proxy
 PROJECT_DIR

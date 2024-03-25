@@ -1,5 +1,6 @@
-For easy contribution here you find the recommended setup:
+# Development Setup
 
+For easy contribution here you find the recommended setup:
 
 1. Install 'vscode' from https://code.visualstudio.com/download
 2. Install 'python 3.12' from https://www.python.org
@@ -10,8 +11,7 @@ pip install pytest
 pip install coverage
 pip install aiomqtt
 pip install schema
+pip install aiocron 
 ```
 
-5. Install 'vscode' packages: 'Python', 'Pylance', 'Docker', 'Flake8'
- 
-
+5. Install 'vscode' packages: 'Python', 'Pylance', 'Docker', 'Flake8', 'yUML'

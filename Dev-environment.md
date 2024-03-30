@@ -12,6 +12,7 @@ pip install coverage
 pip install aiomqtt
 pip install schema
 pip install aiocron 
+pip install python-dotenv
 ```
 
 5. Install 'vscode' packages: 'Python', 'Pylance', 'Docker', 'Flake8', 'yUML'

@@ -19,8 +19,8 @@ keyword | type | mandatory/optional | description
 ---|:-:|:-:|---
 mqtt.host | string | mandatory | The hostname or IP address of the MQTT broker<br>default: `mqtt`
 mqtt.port | int<br>(1024...65535) | mandatory | The network port of the remote broker<br>default `1883`
-mqtt.user | string | mandatory | The username to authenticate with<br>default: <empty>
-mqtt.passwd | string | mandatory | The password to authenticate with<br>default: <empty>
+mqtt.user | string | mandatory | The username to authenticate with<br>default: `<empty>`
+mqtt.passwd | string | mandatory | The password to authenticate with<br>default: `<empty>`
 
 ### home-assistant
 keyword | type | mandatory/optional | description

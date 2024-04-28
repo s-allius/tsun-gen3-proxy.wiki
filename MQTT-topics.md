@@ -1,5 +1,30 @@
 # MQTT Topics
 
+The proxy is an `MQTT client` and publishes all measured values and data from all connected inverters to an `MQTT broker`. `MQTT clients` that want to receive the data must subscribe for the corresponding MQTT topics. The MQTT topics described below are used for this purpose.
+
+The topics are structured for easy filtering. All topics that are sent to an `MQTT broker` must be unique so that they can be correctly assigned and filtered. If there are conflicts with other `MQTT-clients`, the `topic levels` of the proxy can be changed in config.toml.
+
+Typical topics of the proxy looks like:
+
+- tsun/inv_1/controller
+- tsun/inv_1/inverter
+- tsun/inv_2/input
+
+The parts `tsun` and `ìnv_1` or `ìnv_2` can be configured in the `config.toml`. The first one is common for all topics of the proxy. Its value comes from the configuration item `ha.entity_prefix`. The second topic level (here 'inv_1' or 'inv_2') is used to distinguish the individual inverters and is referred to as `node_id`. The value of `node_id` is determined for each inverter by an assignment `serialnumber` -> `node_id` in config.toml:
+
+```toml
+[inverters."Y170000000000001"]
+monitor_sn = 2000000000       # The "Monitoring SN:" can be found on a sticker enclosed with the inverter
+node_id = 'inv_1'                 # Optional, MQTT replacement for inverters serial number  
+
+[inverters."R17xxxxxxxxxxxx2"]
+node_id = 'inv_2'                 # Optional, MQTT replacement for inverters 
+```
+
+For proxy data, the second part of the topics is defined by `ha.proxy_node_id`, as these values are inverter-independent.
+
+The data itself is delivered as a json object
+
 ## Proxy
 
 The proxy publishes internal counters on:
@@ -49,12 +74,24 @@ as a json payload with the following instances:
 |Instance| Type | Unit | Description |
 |---|---|---|---|
 |"Collector_Fw_Version"| string | - | Received signal strength |
-|"Chip_Type"| string | - | Received signal strength |
-|"Chip_Model"| string | - | Received signal strength |
-|"Trace_URL"| string | - | Received signal strength |
-|"Logger_URL"| string | - | Received signal strength |
+|"Chip_Type"| string | - | Manufactorer of the communication module/chip |
+|"Chip_Model"| string | - | Name of the communication module/chip |
+|"Trace_URL"| string | - | |
+|"Logger_URL"| string | - | |
 
-### Example collector payload
+### Examples collector payloads
+
+GEN3PLUS payload:
+
+```json
+{
+    "Chip_Type": "IGEN TECH",
+    "Chip_Model": "LSW5BLE_17_02B0_1.05",
+    "Collector_Fw_Version": "V1.1.00.0B"
+}
+```
+
+GEN3 payload:
 
 ```json
 {
@@ -83,7 +120,22 @@ as a json payload with the following instances:
 |"Heartbeat_Interval"| number | s | Heartbeat interval (GEN3PLUS only) |
 |"IP_Adress"| string | - | Ip adress of the communication module |
 
-### Examples cntroller payloads
+### Examples controller payloads
+
+GEN3PLUS payload:
+
+```json
+{
+    "Data_Up_Interval": 300,
+    "Collect_Interval": 1,
+    "Heartbeat_Interval": 120,
+    "Signal_Strength": 37,
+    "IP_Adress": "192.168.80.49",
+    "Power_On_Time": 4568
+}
+```
+
+GEN3 payload:
 
 ```json
 {
@@ -95,17 +147,6 @@ as a json payload with the following instances:
     "Data_Up_Interval": 300
 }
 
-```
-
-```json
-{
-    "Data_Up_Interval": 300,
-    "Collect_Interval": 1,
-    "Heartbeat_Interval": 120,
-    "Signal_Strength": 37,
-    "IP_Adress": "192.168.80.49",
-    "Power_On_Time": 4568
-}
 ```
 
 ## Inverter

@@ -1,28 +1,35 @@
 # Proxy configuration
 ## TOML config file
-### TSUN cloud
+### TSUN cloud (for GEN3 inverter only)
 keyword | type | mandatory/optional | description
----|---|---|---
-tsun.enabled | bool | | 
-tsun.host | string |
-tsun.port | int |
+---|:-:|:-:|---
+tsun.enabled | bool | mandatory | false: no connection to TSUN cloud, no updates<br>true: normal proxy operation
+tsun.host | string | mandatory | The hostname or IP address of the TSUN server<br>default: `logger.talent-monitoring.com`
+tsun.port | int<br>(1024...65535) | mandatory | The network port of the TSUN servery<br>default: `5005`
+
+### Solarman cloud (for GEN3PLUS inverter only)
+keyword | type | mandatory/optional | description
+---|:-:|:-:|---
+solarman.enabled | bool | mandatory | false: no connection to TSUN cloud, no updates<br>true: normal proxy operation
+solarman.host | string | mandatory | The hostname or IP address of the TSUN server<br>default: `iot.talent-monitoring.com`
+solarman.port | int<br>(1024...65535) | mandatory | The network port of the TSUN servery<br>default: `10000`
 
 ### MQTT broker account
 keyword | type | mandatory/optional | description
----|---|---|---
-mqtt.host | string | | URL or IP address of the mqtt broker
-mqtt.port | int | | port of the MQTT broker
-mqtt.user | string || user for MQTT access
-mqtt.passwd | string || password for MQTT access
+---|:-:|:-:|---
+mqtt.host | string | mandatory | The hostname or IP address of the MQTT broker<br>default: `mqtt`
+mqtt.port | int<br>(1024...65535) | mandatory | The network port of the remote broker<br>default `1883`
+mqtt.user | string | mandatory | The username to authenticate with<br>default: `<empty>`
+mqtt.passwd | string | mandatory | The password to authenticate with<br>default: `<empty>`
 
 ### home-assistant
 keyword | type | mandatory/optional | description
----|---|---|---
-ha.auto_conf_prefix | string | | MQTT prefix for subscribing for homeassistant status updates
-ha.discovery_prefix | string | | MQTT prefix for discovery topic 
-ha.entity_prefix    | string | | MQTT topic prefix for publishing inverter values
-ha.proxy_node_id    | string | | MQTT node id, for the proxy_node_id
-ha.proxy_unique_id  | string | | MQTT unique id, to identify a proxy instance
+---|:-:|:-:|---
+ha.auto_conf_prefix | string | mandatory | MQTT prefix for subscribing for homeassistant status updates
+ha.discovery_prefix | string | mandatory | MQTT prefix for discovery topic 
+ha.entity_prefix    | string | mandatory | MQTT topic prefix for publishing inverter values
+ha.proxy_node_id    | string | mandatory | MQTT node id, for the proxy_node_id
+ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy instance
 
 # Docker build arguments
 name | description

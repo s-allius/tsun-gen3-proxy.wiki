@@ -118,7 +118,7 @@ as a json payload with the following instances:
 |"Communication_Type"| number | - | Type of wireless module<br>0: n/a<br>1: Wi-Fi<br>2: G4<br>3: G5<br>4: GPRS |
 |"Data_Up_Interval"| number | s | The data up interval in steps of 60s |
 |"Heartbeat_Interval"| number | s | Heartbeat interval (GEN3PLUS only) |
-|"IP_Adress"| string | - | Ip adress of the communication module |
+|"IP_Address"| string | - | Ip address of the communication module |
 
 ### Examples controller payloads
 

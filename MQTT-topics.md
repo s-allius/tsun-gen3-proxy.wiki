@@ -45,6 +45,7 @@ as a json payload with the following instances:
 |"SW_Exception"| number | Number of software exceptions |
 |"Invalid_Msg_Format"| number | GEN3PLUS: Number of received message with invalid startbyte, stopbyte or wrong checksum |
 |"AT_Command"| number | GEN3PLUS: Number of received AT commands from the cloud |
+|"Modbus_Command"| number | Number of received Modbus commands from the cloud |
 
 ### Example proxy payload
 

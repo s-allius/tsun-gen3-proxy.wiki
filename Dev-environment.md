@@ -8,6 +8,7 @@ For easy contribution here you find the recommended setup:
 4. Install 'python' packages:
 ```
 pip install pytest
+pip install pytest-asyncio
 pip install coverage
 pip install aiomqtt
 pip install schema

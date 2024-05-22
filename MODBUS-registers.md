@@ -1,4 +1,5 @@
 # MODBUS Register Overview for TSUN inverters
+
 The GEN3 and GEN3PLUS inverters from TSUN support a limited MODBUS implementation. The register assignment is standardized for the various inverters.
 
 The registers can be read with the proxy from version 0.8.0. In addition, the proxy reads the main registers once a minute and reports value changes via MQTT.

@@ -27,7 +27,7 @@ mqtt.port | int<br>(1024...65535) | mandatory | The network port of the remote b
 mqtt.user | string | mandatory | The username to authenticate with<br>default: `<empty>`
 mqtt.passwd | string | mandatory | The password to authenticate with<br>default: `<empty>`
 
-### home-assistant
+### Home Assistant
 
 keyword | type | mandatory/optional | description
 ---|:-:|:-:|---
@@ -36,6 +36,15 @@ ha.discovery_prefix | string | mandatory | MQTT prefix for discovery topic
 ha.entity_prefix    | string | mandatory | MQTT topic prefix for publishing inverter values
 ha.proxy_node_id    | string | mandatory | MQTT node id, for the proxy_node_id
 ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy instance
+
+### AT+ Command Filter (for GEN3PLUS inverter only)
+
+keyword | type | mandatory/optional | description
+---|:-:|:-:|---
+gen3plus.at_acl.tsun.allow | string | mandatory | List of AT commands, which are allowed
+gen3plus.at_acl.tsun.block | string | optional | List of AT commands, which will be blocked
+gen3plus.at_acl.mqtt.allow | string | mandatory | List of AT commands, which are allowed
+gen3plus.at_acl.mqtt.block | string | optional | List of AT commands, which will be blocked
 
 ## Docker build arguments
 

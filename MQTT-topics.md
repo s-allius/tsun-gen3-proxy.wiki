@@ -362,7 +362,7 @@ The read values are saved in the proxy's internal database. If a register has ch
 
 ### Example trace MODBUS read registers
 
-```json
+```log
 Nachricht 20 empfangen auf tsun/inv_2/modbus_read_regs um 18:37:
 0x3008, 16
 
@@ -419,7 +419,7 @@ The proxy publishes the result on:
 
 ### Example trace of AT+ command
 
-```json
+```log
 Nachricht 0 empfangen auf tsun/inv_2/at_cmd um 18:31:
 AT+WANN
 

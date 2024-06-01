@@ -343,7 +343,7 @@ and expects a payload of an integer. This payload value indicates the maximum ra
 
 Caution: setting incorrect values can lead to internal errors, which may require the inverter to be restarted.
 
-Attention: Setting higher values is subject to legal conditions. These must be observed by the operator. It must also be ensured that the electrical installation is suitable for the set power. An inspection by a qualified electrician is strongly recommended.
+❗Attention: Setting higher values is subject to legal conditions. These must be observed by the operator. It must also be ensured that the electrical installation is suitable for the set power. An inspection by a qualified electrician is strongly recommended.
 
 ## MODBUS Register
 

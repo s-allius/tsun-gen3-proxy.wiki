@@ -419,10 +419,22 @@ The proxy publishes the result on:
 
 ### Example trace of AT+ command
 
+Example for an allowed and supportet command:
+
 ```log
 Nachricht 0 empfangen auf tsun/inv_2/at_cmd um 18:31:
 AT+WANN
 
 Nachricht 1 empfangen auf tsun/inv_2/at_resp um 18:31:
 +ok=DHCP,192.168.80.49,255.255.255.192,192.168.80.1
+```
+
+Example for a valid command which is blocked by the configuration (config.toml file):
+
+```log
+Nachricht 23 empfangen auf tsun/inv_2/at_cmd um 20:05:
+AT+WEBU
+
+Nachricht 24 empfangen auf tsun/inv_2/at_resp um 20:05:
+'AT+WEBU' is forbidden
 ```

@@ -45,6 +45,7 @@ as a json payload with the following instances:
 |"SW_Exception"| number | Number of software exceptions |
 |"Invalid_Msg_Format"| number | GEN3PLUS: Number of received message with invalid startbyte, stopbyte or wrong checksum |
 |"AT_Command"| number | GEN3PLUS: Number of received AT commands from the cloud |
+|"AT_Command_Blocked"| number | GEN3PLUS: Number of dropped AT commands from the cloud |
 |"Modbus_Command"| number | Number of received Modbus commands from the cloud |
 
 ### Example proxy payload
@@ -60,7 +61,9 @@ as a json payload with the following instances:
     "OTA_Start_Msg": 2,
     "SW_Exception": 0,
     "Invalid_Msg_Format": 0,
-    "AT_Command": 0
+    "AT_Command": 0,
+    "AT_Command_Blocked": 0,
+    "Modbus_Command": 0
 }
 ```
 
@@ -319,4 +322,107 @@ as a json payload with the following instances:
     "Inverter_Status": 1,
     "Inverter_Temp": 13
 }
+```
+
+## Inverter Rated Load
+
+The proxy listens on:
+
+\<ha.entity_prefix>/\<node_id>/rated_load
+
+and expects a payload of an integer. This payload value indicates the maximum rated load of the inverter. The rated load cannot be set as required, but can only be set to predefined values that depend on the type of inverter. The mapping for some inverters is listed in the following table:
+
+|Payload| Description | e.g TSOL-MS600 | e.g. TSOL-MS2000 |
+|---|---|---|---|
+|0  | rated level 0 | 800W | 1600W |
+|1  | rated level 1 | 700W | 1500W |
+|2  | rated level 2 | 600W |  800W |
+|3  | rated level 3 | 300W |  600W |
+|4  | rated level 4 | -- | 2000W |
+|5  | rated level 5 | -- | 1800W |
+
+Caution: setting incorrect values can lead to internal errors, which may require the inverter to be restarted.
+
+Attention: Setting higher values is subject to legal conditions. These must be observed by the operator. It must also be ensured that the electrical installation is suitable for the set power. An inspection by a qualified electrician is strongly recommended.
+
+## MODBUS Register
+
+The proxy listens on:
+
+\<ha.entity_prefix>/\<node_id>/modbus_read_regs
+
+and expects a payload of two integers separated by a comma. The first is the MODBUS start register and the second is the number of registers to be read.
+
+|Payload| Description |
+|---|---|
+|0x300e, 1  | read the register at 0x3003 |
+|0x2000, 12 | read the register from 0x2000 to 0x200b |
+
+The read values are saved in the proxy's internal database. If a register has changed its value, the new value is published with the corresponding MODBUS topic.
+
+### Example trace MODBUS read registers
+
+```json
+Nachricht 20 empfangen auf tsun/inv_2/modbus_read_regs um 18:37:
+0x3008, 16
+
+Nachricht 21 empfangen auf tsun/inv_2/grid um 18:37:
+{
+    "Voltage": 229.1,
+    "Current": 0.62,
+    "Frequency": 50,
+    "Output_Power": 142.6
+}
+
+Nachricht 22 empfangen auf tsun/inv_2/input um 18:37:
+{
+    "pv1": {
+        "Voltage": 33.4,
+        "Current": 1.5,
+        "Power": 50.3,
+        "Daily_Generation": 0.59,
+        "Total_Generation": 94.84
+    },
+    "pv2": {
+        "Voltage": 33.7,
+        "Current": 1.35,
+        "Power": 45.8,
+        "Daily_Generation": 0.51,
+        "Total_Generation": 84.59
+    },
+    "pv3": {
+        "Voltage": 33.5,
+        "Current": 1.58,
+        "Power": 53.3,
+        "Daily_Generation": 0.63,
+        "Total_Generation": 99.33
+    },
+    "pv4": {
+        "Voltage": 1.8,
+        "Current": 0.01,
+        "Power": 0,
+        "Total_Generation": 15.58
+    }
+}
+```
+
+## AT+ Commands (GEN3PLUS only)
+
+The proxy listens on:
+
+\<ha.entity_prefix>/\<node_id>/at_cmd
+
+and expects a string with the AT+ command as payload. The character string should not contain a trailing `\r`.
+The proxy publishes the result on:
+
+- \<ha.entity_prefix>/\<node_id>/at_resp
+
+### Example trace of AT+ command
+
+```json
+Nachricht 0 empfangen auf tsun/inv_2/at_cmd um 18:31:
+AT+WANN
+
+Nachricht 1 empfangen auf tsun/inv_2/at_resp um 18:31:
++ok=DHCP,192.168.80.49,255.255.255.192,192.168.80.1
 ```

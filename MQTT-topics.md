@@ -340,6 +340,7 @@ and expects a payload of an integer. This payload value indicates the maximum ra
 |3  | rated level 3 | 300W |  600W |  600W |
 |4  | rated level 4 | -- | 2000W |   2000W |
 |5  | rated level 5 | -- | 1800W |   1800W |
+|6  | rated level 6 | -- | -- |    800W |
 
 Caution: setting incorrect values can lead to internal errors, which may require the inverter to be restarted.
 

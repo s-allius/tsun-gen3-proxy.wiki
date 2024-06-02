@@ -332,14 +332,14 @@ The proxy listens on:
 
 and expects a payload of an integer. This payload value indicates the maximum rated load of the inverter. The rated load cannot be set as required, but can only be set to predefined values that depend on the type of inverter. The mapping for some inverters is listed in the following table:
 
-|Payload| Description | e.g TSOL-MS600 | e.g. TSOL-MS2000 |
-|---|---|---|---|
-|0  | rated level 0 | 800W | 1600W |
-|1  | rated level 1 | 700W | 1500W |
-|2  | rated level 2 | 600W |  800W |
-|3  | rated level 3 | 300W |  600W |
-|4  | rated level 4 | -- | 2000W |
-|5  | rated level 5 | -- | 1800W |
+|Payload| Description | TSOL-MS600 (SN:R17E)| TSOL-MS2000 (SN:Y17) | TSOL-MS2000(600) (SN:Y47) |
+|---|---|---|---|---|
+|0  | rated level 0 | 800W | 1600W | 1600W |
+|1  | rated level 1 | 700W | 1500W | 1500W |
+|2  | rated level 2 | 600W |  800W | 1200W |
+|3  | rated level 3 | 300W |  600W |  600W |
+|4  | rated level 4 | -- | 2000W |   2000W |
+|5  | rated level 5 | -- | 1800W |   1800W |
 
 Caution: setting incorrect values can lead to internal errors, which may require the inverter to be restarted.
 

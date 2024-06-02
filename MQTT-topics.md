@@ -418,6 +418,8 @@ The proxy publishes the result on:
 
 - \<ha.entity_prefix>/\<node_id>/at_resp
 
+I have compiled an overview of the possible [AT+ commands](https://github.com/s-allius/tsun-gen3-proxy/wiki/AT--commands) here
+
 ### Example trace of AT+ command
 
 Example for an allowed and supportet command:

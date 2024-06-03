@@ -361,6 +361,8 @@ and expects a payload of two integers separated by a comma. The first is the MOD
 
 The read values are saved in the proxy's internal database. If a register has changed its value, the new value is published with the corresponding MODBUS topic.
 
+I have compiled an overview of the [MODBUS registers](https://github.com/s-allius/tsun-gen3-proxy/wiki/MODBUS-registers) here
+
 ### Example trace MODBUS read registers
 
 ```log
@@ -417,6 +419,8 @@ and expects a string with the AT+ command as payload. The character string shoul
 The proxy publishes the result on:
 
 - \<ha.entity_prefix>/\<node_id>/at_resp
+
+I have compiled an overview of the possible [AT+ commands](https://github.com/s-allius/tsun-gen3-proxy/wiki/AT--commands) here
 
 ### Example trace of AT+ command
 

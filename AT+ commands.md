@@ -1,5 +1,36 @@
 # AT+ commands for GEN3PLUS inverters
 
+The WiFi module of the GEN3PLUS inverts can be accessed with `AT+` commands. It is possible to query and to set values. Each command starts with `ÀT+` followed by a command string and an optional operator. The operator can be `=?` or `=` followed by parameters.
+
+With
+
+```at
+AT+<cmd>=?
+```
+
+you can retrieve a info/help text for the command. With
+
+```at
+AT+<cmd>=<value>
+````
+
+you can set the a value. And with
+
+```at
+AT+<cmd>
+````
+
+you can retrieve a value.
+
+```text
+❗There are some AT+ commands that return critical information, such as passwords or access keys for your WiFi. You can block these commands with the proxy. To do this, please check your config.toml file.
+
+❗At least these commands pose a security risk:
+AT+WSKEY, AT+WAKEY, AT+WEBU
+
+There might be more!
+```
+
 ## WiFi command
 
 |Command| Description | Examples | Params |

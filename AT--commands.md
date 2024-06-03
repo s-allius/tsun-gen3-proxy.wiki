@@ -1,6 +1,6 @@
 # AT+ commands for GEN3PLUS inverters
 
-The WiFi module of the GEN3PLUS inverts can be accessed with `AT+` commands. It is possible to query and to set values. Each command starts with `ÀT+` followed by a command string and an optional operator. The operator can be `=?` or `=` followed by parameters.
+The WiFi module of the GEN3PLUS inverters can be accessed with `AT+` commands. It is possible to query and to set values. Each command starts with `AT+` followed by a command string and an optional operator. The operator can be `=?` or `=` followed by parameters.
 
 With
 

@@ -23,7 +23,9 @@ AT+<cmd>
 you can retrieve a value.
 
 ```text
-❗There are some AT+ commands that return critical information, such as passwords or access keys for your WiFi. You can block these commands with the proxy. To do this, please check your config.toml file.
+❗There are some AT+ commands that return critical information, such as passwords or access keys
+  for your WiFi. You can block these commands with the proxy. To do this, please check your 
+  config.toml file.
 
 ❗At least these commands pose a security risk:
 AT+WSKEY, AT+WAKEY, AT+WEBU

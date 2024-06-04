@@ -14,7 +14,7 @@ you can retrieve a info/help text for the command. With
 AT+<cmd>=<value>
 ````
 
-you can set the a value. And with
+you can set a value. And with
 
 ```at
 AT+<cmd>

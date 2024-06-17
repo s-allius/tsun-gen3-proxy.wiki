@@ -6,11 +6,13 @@ For easy contribution here you find the recommended setup:
 2. Install 'python 3.12' from https://www.python.org
 3. Install 'docker-desktop' from https://www.docker.com/products/docker-desktop/
 4. Install 'python' packages:
-```
+
+```bash
 pip install pytest
 pip install pytest-asyncio
 pip install coverage
 pip install aiomqtt
+pip install aiohttp
 pip install schema
 pip install aiocron 
 pip install python-dotenv

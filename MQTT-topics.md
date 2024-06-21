@@ -43,7 +43,7 @@ as a json payload with the following instances:
 |"Unknown_Ctrl"| number | GEN3: Number of inverters that have an active connection to the proxy |
 |"OTA_Start_Msg"| number | GEN3: Number of received `Over The Air` start commands |
 |"SW_Exception"| number | Number of software exceptions |
-|"Invalid_Msg_Format"| number | GEN3PLUS: Number of received message with invalid startbyte, stopbyte or wrong checksum |
+|"Invalid_Msg_Format"| number | GEN3PLUS: Number of received message with invalid startbyte, stopbyte or wrong checksum (also MODBUS crc-error) |
 |"AT_Command"| number | GEN3PLUS: Number of received AT commands from the cloud |
 |"AT_Command_Blocked"| number | GEN3PLUS: Number of dropped AT commands from the cloud |
 |"Modbus_Command"| number | Number of received Modbus commands from the cloud |

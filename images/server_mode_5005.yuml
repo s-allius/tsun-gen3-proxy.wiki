@@ -1,0 +1,45 @@
+// {type:sequence}
+// {generate:true}
+
+[Inverter]
+[Router]
+[Proxy]-[note: the static connection between proxy and broker will be established at proxy startup]
+[MQTT-Broker]
+
+[Inverter]DNS-Req (logger.talent-monitoring.com)>[Router]
+[Router]DNS-Resp (<proxy-ip-addr>)>[Inverter]
+
+[Inverter]ContactInd>[Proxy] 
+[Proxy]-[note: store Contact Info in proxy{bg:cornsilk}]
+[Proxy]ContactRsp (Ok).>[Inverter]
+
+[Inverter]getTimeReq>[Proxy]
+[Proxy]TimeRsp (local_time)>>[Inverter]
+[Inverter]-[note: set clock in inverter{bg:cornsilk}]
+[Proxy]DNS-Req (logger.talent-monitoring.com)>[Ext-DNS]
+[Ext-DNS]DNS-Resp (<tsun-ip-addr>)>[Proxy]
+[Proxy]ContactInd>[Cloud]
+[Proxy]getTimeReq>[Cloud]
+[Cloud]ContactRsp (Ok).>[Proxy]
+
+[Inverter]DataInd-1 (ts:=inv_time)>[Proxy] 
+[Proxy]DataInd-1>>[MQTT-Broker] 
+[Proxy]DataRsp>>[Inverter] 
+[Proxy]-[note: store Data Info for later forwarding to cloud{bg:cornsilk}]
+
+[Cloud]TimeRsp (tsun_time).>[Proxy]
+[Proxy]-[note: store time_ofs = tsun_time - local_time{bg:cornsilk}]
+[Proxy]DataInd-1 (ts:=inv_time + time_ofs)>>[Cloud] 
+[Cloud]DataRsp.>[Proxy]
+
+[Inverter]DataInd-2 (ts:=inv_time)>[Proxy] 
+[Proxy]DataInd-2>>[MQTT-Broker] 
+[Proxy]DataRsp>>[Inverter] 
+[Proxy]DataInd-2 (ts:=inv_time + time_ofs)>>[Cloud] 
+[Cloud]DataRsp.>[Proxy]
+
+[Inverter]DataInd-3 (ts:=inv_time)>[Proxy] 
+[Proxy]DataInd>>[MQTT-Broker] 
+[Proxy]DataRsp>>[Inverter] 
+[Proxy]DataInd-3 (ts:=inv_time + time_ofs)>>[Cloud] 
+[Cloud]DataRsp.>[Proxy] 

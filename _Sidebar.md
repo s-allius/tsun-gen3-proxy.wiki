@@ -1,11 +1,20 @@
-# Contant
+# The TSUN-Gen3-Proxy
 
 * [Home](Home)
-* [AT+ commands](AT--commands)
 * [Config](Configuration-details)
-* [Development](Dev-environment)
-* [Home-Assistant](Home-Assistant)
-* [MODBUS](MODBUS-registers)
-* [MqTT](MQTT-topics)
 * [Operation-Modes](Overview)
   * [Sever5005](Server-Mode-Port-5005)
+* [MQTT](MQTT-topics)
+
+## Inverter
+
+* [AT+ commands](AT--commands)
+* [MODBUS](MODBUS-registers)
+
+## Examples
+
+* [Home-Assistant](Home-Assistant)
+
+## Development
+
+* [Development](Dev-environment)

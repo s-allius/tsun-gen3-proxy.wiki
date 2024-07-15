@@ -37,6 +37,27 @@ ha.entity_prefix    | string | mandatory | MQTT topic prefix for publishing inve
 ha.proxy_node_id    | string | mandatory | MQTT node id, for the proxy_node_id
 ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy instance
 
+### Inverter list
+
+keyword | type | mandatory/optional | description
+---|:-:|:-:|---
+inverters.allow_all | bool | mandatory | List of AT commands, which are allowed
+[inverters."\<inverters-serial\>"] | table | optional | Named index of a Inverter definition block
+
+#### Inverter definitions
+
+The "Monitoring SN:" can be found on a sticker enclosed with the inverter
+
+keyword | type | gen | mandatory/optional | description
+---|:-:|:-:|:-:|---
+node_id | string | all | mandatory | MQTT replacement for inverters serial number
+suggested_area | string | all | optional | Suggested installation place for home-assistant
+monitor_sn | int | GEN3PLUS | mandatory | The "Monitoring SN:" can be found on<br>a sticker enclosed with the inverter
+client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mode
+client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
+pv\<1..6\>.type | string | all | optional | Type of the PV module 1..6
+pv\<1..6\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..6
+
 ### AT+ Command Filter (for GEN3PLUS inverter only)
 
 keyword | type | mandatory/optional | description

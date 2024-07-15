@@ -41,12 +41,12 @@ ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy i
 
 keyword | type | mandatory/optional | description
 ---|:-:|:-:|---
-inverters.allow_all | bool | mandatory | List of AT commands, which are allowed
+inverters.allow_all | bool | mandatory | true: allow inverters, even if we have no inverter<br>definition block with a matching serial number
 [inverters."\<inverters-serial\>"] | table | optional | Named index of a Inverter definition block
 
 #### Inverter definitions
 
-The inverter definition block must begin with a named index line such as `[inverters."\<inverters-serial\>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
+The inverter definition block must begin with a named index line such as `[inverters."<inverters-serial>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
 
 keyword | type | gen | mandatory/optional | description
 ---|:-:|:-:|:-:|---

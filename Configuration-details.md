@@ -41,12 +41,12 @@ ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy i
 
 keyword | type | mandatory/optional | description
 ---|:-:|:-:|---
-inverters.allow_all | bool | mandatory | List of AT commands, which are allowed
+inverters.allow_all | bool | mandatory | true: allow inverters, even if we have no inverter<br>definition block with a matching serial number
 [inverters."\<inverters-serial\>"] | table | optional | Named index of a Inverter definition block
 
 #### Inverter definitions
 
-The "Monitoring SN:" can be found on a sticker enclosed with the inverter
+The inverter definition block must begin with a named index line such as `[inverters."<inverters-serial>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
 
 keyword | type | gen | mandatory/optional | description
 ---|:-:|:-:|:-:|---
@@ -59,6 +59,8 @@ pv\<1..6\>.type | string | all | optional | Type of the PV module 1..6
 pv\<1..6\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..6
 
 ### AT+ Command Filter (for GEN3PLUS inverter only)
+
+If this configuration block follows an inverter definition block, you must use an index line with square brackets such as `[gen3plus.at_acl]` and must omit the index `gen3plus.at_acl.` in the associated lines.
 
 keyword | type | mandatory/optional | description
 ---|:-:|:-:|---

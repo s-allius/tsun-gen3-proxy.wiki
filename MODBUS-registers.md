@@ -10,7 +10,9 @@ The registers can be read with the proxy from version 0.8.0. In addition, the pr
 | 0x2001 | uInt16LE | DSP Status             | -   | -    |
 | 0x2007 | uInt16LE | Max Design Power       | W   | 1    |
 | 0x2008 | uInt16LE | Rated Level            | -   | -    |
+| 0x202c | uInt16LE | Output Coeffizient     | %   | 100/1024 |
 |        |          |                        |     |      |
+| 0x3000 | uInt16LE | Inverter Status        | -   | -    |
 | 0x3008 | uInt16LE | Version BCD coded      | -   | -    |
 | 0x3009 | uInt16LE | Grid Voltage           | V   | 0.1  |
 | 0x300a | uInt16LE | Grid Current           | A   | 0.01 |

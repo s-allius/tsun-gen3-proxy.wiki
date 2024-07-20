@@ -346,6 +346,24 @@ Caution: setting incorrect values can lead to internal errors, which may require
 
 ❗Attention: Setting higher values is subject to legal conditions. These must be observed by the operator. It must also be ensured that the electrical installation is suitable for the set power. An inspection by a qualified electrician is strongly recommended.
 
+## Inverter Output Coefficient
+
+The proxy listen on:
+
+\<ha.entity_prefix>/\<node_id>/out_coeff
+
+and expects a payload in the form of a float value in the range from 0.0 to 100.0. This payload value specifies the output factor in percent with which the maximum nominal load of the inverter can be further throttled. The maximum output power is thus calculated by multiplying the 'Rated Power' by the 'out_coeff':
+
+| Rated Power | out_coeff | Max Output |
+|---|---|---|
+| 600W  | 33.4% | 200W |
+| 600W  | 50.0% | 300W |
+| 2000W | 70.0% | 1400W |
+
+As the self-consumption of the inverter remains constant and is deducted from the output power, the real output power is always slightly below the calculated power. You should adjust the factor to compensate for this.
+
+❗Attention: This value is permanently stored in the inverter flash and is therefore not suitable for control tasks. Very frequent writing can destroy the inverter.
+
 ## MODBUS Register
 
 The proxy listens on:

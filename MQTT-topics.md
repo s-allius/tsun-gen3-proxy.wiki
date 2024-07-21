@@ -171,7 +171,7 @@ as a json payload with the following instances:
 |"No_Inputs"| number | - | Number of physical inputs |
 |"Max_Designed_Power"| number | W | Maximul output power in unthrottled operation |
 |"Rated_Power"| number | W | Throttled output power of the inverter |
-|"Output_Coefficient" | % | Output factor in percent for further limiting the Rated Power |
+|"Output_Coefficient" | number | % | Output factor in percent for further limiting the Rated Power |
 |"PV<1..6>_Manufacturer"| string | - | PV module manufacturer for input <1..6>. Value comes from the `config.toml` configuration |
 |"PV<1..6>_Model"| string | - | PV module model for input <1..6>. Value comes from the `config.toml` configuration |
 

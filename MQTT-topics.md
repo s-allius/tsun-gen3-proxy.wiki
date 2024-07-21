@@ -165,7 +165,7 @@ as a json payload with the following instances:
 |---|---|---|---|
 |"Product_Name"| string | - | Product series (GEN3 only) |
 |"Manufacturer"| string | - | Device manufacturer |
-|"Version"| string | - | Softare version of the inverter (DSP) |
+|"Version"| string | - | Software version of the inverter (DSP) |
 |"Serial_Number"| string | - | Serialnumber of the device |
 |"Equipment_Model"| string | - | Trade name of the inverter |
 |"No_Inputs"| number | - | Number of physical inputs |

@@ -3,7 +3,8 @@
 * [Home](Home)
 * [Config](Configuration-details)
 * [Operation Modes](Operation-Modes-Overview)
-  * [Server Port 5005](Operation-Modes-Server-Mode-Port-5005)
+  * [Server Mode over Port 5005](Operation-Modes-Server-Mode-Port-5005)
+  * [Server Mode over Port 10000](Operation-Modes-Server-Mode-Port-10000)
 * [MQTT](MQTT-topics)
 
 ## Inverter

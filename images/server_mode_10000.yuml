@@ -1,0 +1,31 @@
+// {type:sequence}
+// {generate:true}
+
+[Inverter]
+[Router]
+[Proxy]-[note: the static connection between proxy and broker will be established at proxy startup]
+[MQTT-Broker]
+
+[Inverter]DNS-Req (iot.talent-monitoring.com)>[Router]
+[Router]DNS-Resp (<proxy-ip-addr>)>[Inverter]
+
+[Inverter]DeviceInd>[Proxy] 
+[Proxy]DeviceData>>[MQTT-Broker] 
+[Proxy]DeviceRsp (Ok).>[Inverter]
+
+[Proxy]DNS-Req (iot.talent-monitoring.com)>[Ext-DNS]
+[Ext-DNS]DNS-Resp (<tsun-ip-addr>)>[Proxy]
+[Proxy]DeviceInd>[Cloud]
+[Cloud]DeviceRsp (Ok).>[Proxy]
+
+[Inverter]InverterInd-1 (ts:=inv_time)>[Proxy] 
+[Proxy]InverterData>>[MQTT-Broker] 
+[Proxy]InverterRsp>>[Inverter] 
+[Proxy]InverterInd-1 (ts:=inv_time + time_ofs)>>[Cloud] 
+[Cloud]InverterRsp.>[Proxy]
+
+[Inverter]InverterInd-2 (ts:=inv_time)>[Proxy] 
+[Proxy]InverterData>>[MQTT-Broker] 
+[Proxy]InverterRsp>>[Inverter] 
+[Proxy]InverterInd-2 (ts:=inv_time + time_ofs)>>[Cloud] 
+[Cloud]InverterRsp.>[Proxy] 

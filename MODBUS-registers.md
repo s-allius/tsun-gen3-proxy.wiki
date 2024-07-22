@@ -47,4 +47,4 @@ The registers can be read with the proxy from version 0.8.0. In addition, the pr
 | 0x3027 |  Low16LE | (PV3 Total Production) |     |      |
 | 0x3028 | uInt16LE | PV4 Daily Production   | kWh | 0.01 |
 | 0x3029 | High16LE | PV4 Total Production   | kWh | 0.01 |
-| 0x3028 |  Low16LE | (PV4 Total Production) |     |      |
+| 0x302a |  Low16LE | (PV4 Total Production) |     |      |

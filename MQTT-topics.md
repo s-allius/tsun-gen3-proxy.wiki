@@ -36,11 +36,11 @@ as a json payload with the following instances:
 |Instance| Type | Description |
 |---|---|---|
 |"Inverter_Cnt"| number | Number of inverters that have an active connection to the proxy |
-|"Unknown_SNR"| number | Number of reveived messages with an unknown serial number. Please check your config.toml |
+|"Unknown_SNR"| number | Number of received messages with an unknown serial number. Please check your config.toml |
 |"Unknown_Msg"| number | Number of received messages with an unknown message id |
 |"Invalid_Data_Type"| number | GEN3: Number of received messages with an invalid data type. Please contact the maintainer |
 |"Internal_Error"| number | Number of error in internal definition tables. Please contact the maintainer |
-|"Unknown_Ctrl"| number | GEN3: Number of inverters that have an active connection to the proxy |
+|"Unknown_Ctrl"| number | GEN3: Number of received messages with an invalid control byte. Please contact the maintainer |
 |"OTA_Start_Msg"| number | GEN3: Number of received `Over The Air` start commands |
 |"SW_Exception"| number | Number of software exceptions |
 |"Invalid_Msg_Format"| number | GEN3PLUS: Number of received message with invalid startbyte, stopbyte or wrong checksum (also MODBUS crc-error) |
@@ -120,9 +120,9 @@ as a json payload with the following instances:
 |"Collect_Interval"| number | min | fixed value |
 |"Connect_Count"| number | - |  |
 |"Communication_Type"| number | - | Type of wireless module<br>0: n/a<br>1: Wi-Fi<br>2: G4<br>3: G5<br>4: GPRS |
-|"Data_Up_Interval"| number | s | The data up interval in steps of 60s |
+|"Data_Up_Interval"| number | s | The data up interval, defines the cadence with data coming/requesting from the inverter |
 |"Heartbeat_Interval"| number | s | Heartbeat interval (GEN3PLUS only) |
-|"IP_Address"| string | - | Ip address of the communication module |
+|"IP_Address"| string | - | IP address of the communication module |
 
 ### Examples controller payloads
 

@@ -53,6 +53,7 @@ keyword | type | gen | mandatory/optional | description
 node_id | string | all | mandatory | MQTT replacement for inverters serial number
 suggested_area | string | all | optional | Suggested installation place for home-assistant
 monitor_sn | int | GEN3PLUS | mandatory | The "Monitoring SN:" can be found on<br>a sticker enclosed with the inverter
+modbus_polling | bool | all | optional |false: disable MODBUS polling<br>true: enable MODBUS polling (default)
 client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mode
 client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
 pv\<1..6\>.type | string | all | optional | Type of the PV module 1..6

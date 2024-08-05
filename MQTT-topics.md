@@ -222,6 +222,7 @@ as a json payload with named object "pv<1..6>" each with following instances:
 |"Voltage"| number | V | Voltage at the input |
 |"Current"| number | A | Current of the input |
 |"Power"| number | W | Input power |
+|"Timestamp" | number | s | Unix epoche; see [www.epochconverter.com](https://www.epochconverter.com) |
 |"Daily_Generation"| number | kWh | Daily energy generation of the input. Will be reset daily at midnight |
 |"Total_Generation"| number | kWh | Total energy generation of the input |
 
@@ -270,6 +271,7 @@ as a json payload with the following instances:
 |Instance| Type | Unit | Description |
 |---|---|---|---|
 |"Daily_Generation"| number | kWh | Daily energy generation of the inverter. Will be reset daily at midnight |
+|"Timestamp" | number | s | Unix epoche; see [www.epochconverter.com](https://www.epochconverter.com) |
 |"Total_Generation"| number | kWh | Total energy generation of the inverter |
 
 ### Example total payload
@@ -292,6 +294,7 @@ as a json payload with the following instances:
 |"Voltage"| number | V | Grid voltage at the inverter |
 |"Current"| number | A | Output Current of the inverter |
 |"Frequency"| number | Hz | Grid frequenz |
+|"Timestamp" | number | s | Unix epoche; see [www.epochconverter.com](https://www.epochconverter.com) |
 |"Output_Power"| number | W | Output power of the inverter |
 
 ### Example grid payload

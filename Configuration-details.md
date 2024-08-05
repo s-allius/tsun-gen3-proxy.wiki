@@ -87,4 +87,5 @@ UID | user id for the proxy
 GID | group id for the proxy
 DNS1 | defines which DNS server the proxy use
 DNS2 | defines a backup DNS server for the proxy
+TZ | timezone e.g. `Europe/Brussels`<br>❗This should be determined by the host operating system of your<br>Docker Engine and is mandatory for GEN3 inverter 
 PROJECT_DIR | common base path

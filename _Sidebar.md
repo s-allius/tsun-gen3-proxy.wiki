@@ -19,3 +19,5 @@
 ## Development
 
 * [Development](Dev-environment)
+* [Architecture](Operation-Modes-Overview)
+  * [1 Introduction and Goals](01_introduction_and_goals)

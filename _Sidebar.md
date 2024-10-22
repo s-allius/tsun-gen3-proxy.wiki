@@ -19,6 +19,7 @@
 ## Development
 
 * [Development](Dev-environment)
-* [Architecture](Operation-Modes-Overview)
+* [Architecture](about-arc42)
   * [1 Introduction and Goals](01-Introduction-and-Goals)
   * [2 Architecture Constraints](02-Architecture-Constraints)
+  * [12 Glossary](12-Glossary)

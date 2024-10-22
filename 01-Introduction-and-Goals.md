@@ -26,7 +26,6 @@ The most important quality requirements for this project:
 - Highly reliable for continuous operation without intervention
 - High fault tolerance, especially in the event of unexpected behaviour from inverter or TSUN Cloud
 - No dependency on paid tools or frameworks
-- Operation is intended on low-cost environments, such as Raspberry PI, NAS server
 
 ## Stakeholders
 

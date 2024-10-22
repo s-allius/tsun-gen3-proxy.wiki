@@ -21,3 +21,4 @@
 * [Development](Dev-environment)
 * [Architecture](Operation-Modes-Overview)
   * [1 Introduction and Goals](01-Introduction-and-Goals)
+  * [2 Architecture Constraints](02-Architecture-Constraints)

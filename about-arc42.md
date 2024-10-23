@@ -2,6 +2,7 @@
 
 * [1 Introduction and Goals](01-Introduction-and-Goals)
 * [2 Architecture Constraints](02-Architecture-Constraints)
+* [6 Runtime View](06-Runtime-View)
 * [12 Glossary](12-Glossary)
 
 ## About arc42

@@ -2,6 +2,7 @@
 
 For easy contribution here you find the recommended setup:
 
+1.  Install Homebrew
 1.  Install 'vscode' from [code.visualstudio.com](https://code.visualstudio.com/download)
 2.  Install 'docker-desktop' from [www.docker.com](https://www.docker.com/products/docker-desktop/)
 3.  Install `pyenv` so we can easily switch the Python version

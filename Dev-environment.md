@@ -40,4 +40,11 @@ For easy contribution here you find the recommended setup:
     python3 -m pip install -r requirements-test.txt
     ```
 
-5. Install 'vscode' packages: 'Python', 'Pylance', 'Docker', 'Flake8', 'yUML'
+5. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
+
+6. Optional: install hadolint for Dockerfile checking
+
+   ```bash
+   brew install hadolint
+   ```
+   and install the `vscode`package: `hadolint`

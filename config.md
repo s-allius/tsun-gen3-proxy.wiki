@@ -1,6 +1,6 @@
 # Configuration procedure
 
-To create the configuration, the internal default configuration is read. This contains all mandatory values and meaningful default values. These can then be overwritten in each of the subsequent stages. The lowest priority is therefore an Env variable and the highest is a toll file passed to the CLI.
+To create the configuration, the internal default configuration is read. This contains all mandatory values and meaningful default values. These can then be overwritten in each of the subsequent stages. The lowest priority is therefore an Env variable and the highest is a toml file passed to the CLI.
 
 1. read `default_config.toml`from the source dir
 2. read env values

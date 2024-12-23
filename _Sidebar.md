@@ -1,7 +1,9 @@
 # The TSUN-Gen3-Proxy
 
 * [Home](Home)
-* [Config](Configuration-details)
+* [Config](config
+  * [Environment](configuration-env)
+  * [Toml File])(Configuration-details)
 * [Operation Modes](Operation-Modes-Overview)
   * [Server Mode over Port 5005](Operation-Modes-Server-Mode-Port-5005)
   * [Server Mode over Port 10000](Operation-Modes-Server-Mode-Port-10000)

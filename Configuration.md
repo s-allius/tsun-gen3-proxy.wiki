@@ -3,9 +3,9 @@
 The proxy requires some settings for operation, which can be taken from various sources. The internal default configuration is always read first. This contains all mandatory values and sensible default values. Other files, if available, are then parsed and the configuration is supplemented or replaced with the new values:
 
 1. read `default_config.toml`from the source dir
-2. read env values
-3. read `config.json` from the `config dir`
-4. read `config.toml` from the `config dir`
+2. read [env values](Configuration-env)
+3. read [`config.json`](Configuration-json) from the `config dir`
+4. read [`config.toml`](Configuration-toml) from the `config dir`
 5. read json-file specified by the `--json_config` cli argument
 6. read toml-file specified by the `--toml_config` cli argument
 
@@ -18,7 +18,7 @@ If the proxy is operated as an HA add-on, the configuration is created in the ad
 The 6 steps for creating the configuration are as follows:
 
 1. read `default_config.toml`from the source dir
-2. read env values to get the MQTT configuration for HA's mosquitto setup
+2. read [env values](Configuration-env) to get the MQTT configuration for HA's mosquitto setup
 3. read `/homeassistant/tsun-proxy/config.json` if exists
 4. read `/homeassistant/tsun-proxy/config.toml` if exists
 5. read `/data/options.json`
@@ -31,7 +31,7 @@ If you want to set additional configuration values that are not supported by the
 The 6 steps for creating the configuration are as follows:
 
 1. read `default_config.toml`from the source dir
-2. read env values
+2. read [env values](Configuration-env)
 3. read `/home/tsun-proxy/config.json` if exists
 4. read `/home/tsun-proxy/config.toml` if exists
 5. NOT USED

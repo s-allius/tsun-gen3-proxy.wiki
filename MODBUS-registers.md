@@ -8,8 +8,10 @@ The registers can be read with the proxy from version 0.8.0. In addition, the pr
 |:---|:---:|:---:|:---:|:---:|
 | 0x2000 | uInt16LE | Boot Status            | -   | -    |
 | 0x2001 | uInt16LE | DSP Status             | -   | -    |
+| 0x2003 | uInt16LE | Work Mode              | -   | -    |
 | 0x2007 | uInt16LE | Max Design Power       | W   | 1    |
 | 0x2008 | uInt16LE | Rated Level            | -   | -    |
+| 0x2009 | uInt16LE | Input Coeffizient      | %   | 100/1024 |
 | 0x202c | uInt16LE | Output Coeffizient     | %   | 100/1024 |
 |        |          |                        |     |      |
 | 0x3000 | uInt16LE | Inverter Status        | -   | -    |

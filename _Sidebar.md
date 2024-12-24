@@ -1,7 +1,7 @@
 # The TSUN-Gen3-Proxy
 
 * [Home](Home)
-* [Config](config)
+* [Config](Configuration)
   * [Environment](configuration-env)
   * [Toml File](Configuration-details)
 * [Operation Modes](Operation-Modes-Overview)

@@ -26,7 +26,7 @@ The 6 steps for creating the configuration are as follows:
 
 If you want to set additional configuration values that are not supported by the add-on administration, you can create a `config.json` or `config.toml` file in the `/homeassistant/tsun-proxy/` directory.
 
-## Configuration procedure for the docker container
+## Configuration procedure for the prebuild docker container
 
 The 6 steps for creating the configuration are as follows:
 

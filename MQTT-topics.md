@@ -354,7 +354,7 @@ Caution: setting incorrect values can lead to internal errors, which may require
 
 The proxy listen on:
 
-\<ha.entity_prefix>/\<node_id>/out_coef
+\<ha.entity_prefix>/\<node_id>/out_coeff
 
 and expects a payload in the form of a float value in the range from 0.0 to 100.0. This payload value specifies the output factor in percent with which the maximum nominal load of the inverter can be further throttled. The maximum output power is thus calculated by multiplying the 'Rated Power' by the 'out_coeff':
 

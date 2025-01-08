@@ -2,18 +2,34 @@
 
 For easy contribution here you find the recommended setup:
 
-1.  Install Homebrew
+1.  Update or install Homebrew
+    Check and update your home-brew:
+    ```bash
+    brew doctor
+    brew update
+    ```    
+    If you have no home-brew you can easily install it:
+    ```bash
+    xcode-select --install
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    echo >> /Users/sallius/.zprofile
+    echo 'eval "$(/usr/local/bin/brew shellenv)"' >> /Users/sallius/.zprofile
+    eval "$(/usr/local/bin/brew shellenv)"
+    ```
 1.  Install 'vscode' from [code.visualstudio.com](https://code.visualstudio.com/download)
+    ```bash
+    brew install --cask visual-studio-code
+    ```
 2.  Install 'docker-desktop' from [www.docker.com](https://www.docker.com/products/docker-desktop/)
+    ```bash
+    brew install --cask docker
+    ```
 3.  Install `pyenv` so we can easily switch the Python version
 
     A description how to install `pyenv` you will find here: [pyenv project](https://github.com/pyenv/pyenv?tab=readme-ov-file#installation)  
     
     On MacOs you should use `home-brew`. Before you install new things, please check your installation and update `home-brew`.
-    ```bash
-    brew doctor
-    brew update
-    ```
+    
     Then install `pyenv` and set some environments for your shell
     ```bash
     brew install pyenv

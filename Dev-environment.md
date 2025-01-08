@@ -16,15 +16,15 @@ For easy contribution here you find the recommended setup:
     echo 'eval "$(/usr/local/bin/brew shellenv)"' >> /Users/sallius/.zprofile
     eval "$(/usr/local/bin/brew shellenv)"
     ```
-1.  Install 'vscode' from [code.visualstudio.com](https://code.visualstudio.com/download)
+2.  Install 'vscode' from [code.visualstudio.com](https://code.visualstudio.com/download)
     ```bash
     brew install --cask visual-studio-code
     ```
-2.  Install 'docker-desktop' from [www.docker.com](https://www.docker.com/products/docker-desktop/)
+3.  Install 'docker-desktop' from [www.docker.com](https://www.docker.com/products/docker-desktop/)
     ```bash
     brew install --cask docker
     ```
-3.  Install `pyenv` so we can easily switch the Python version
+4.  Install `pyenv` so we can easily switch the Python version
 
     A description how to install `pyenv` you will find here: [pyenv project](https://github.com/pyenv/pyenv?tab=readme-ov-file#installation)  
     
@@ -38,8 +38,9 @@ For easy contribution here you find the recommended setup:
     echo '[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zprofile
     echo 'eval "$(pyenv init -)"' >> ~/.zprofile
     ```
+5.  Download repositories
 
-3.  Setup a virtual environment with `pyenv` and `venv`
+6.  Setup a virtual environment with `pyenv` and `venv`
  
     Start `vscode` and enter the workspace of the proxy. Then open a new terminal (`zsh`) and create the python environment:
     ```bash
@@ -48,7 +49,7 @@ For easy contribution here you find the recommended setup:
     pyenv exec python3 -m venv .venv
     source .venv/bin/activate
     ```
-4.  Install 'python' packages:
+7.  Install 'python' packages:
 
     ```bash
     python3 -m pip install --upgrade pip
@@ -56,9 +57,9 @@ For easy contribution here you find the recommended setup:
     python3 -m pip install -r requirements-test.txt
     ```
 
-5. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
+8. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
 
-6. Optional: install hadolint for Dockerfile checking
+9. Optional: install hadolint for Dockerfile checking
 
    ```bash
    brew install hadolint

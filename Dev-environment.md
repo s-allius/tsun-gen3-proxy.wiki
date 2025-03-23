@@ -40,6 +40,15 @@ For easy contribution here you find the recommended setup:
     ```
 5.  Download repositories
 
+    ```bash
+    mkdir tsun
+    cd tsun
+    git clone https://github.com/s-allius/tsun-gen3-proxy.git
+    git clone https://github.com/s-allius/tsun-gen3-proxy.wiki.git
+    git clone https://github.com/s-allius/ha-addons.git
+    
+    ```
+
 6.  Setup a virtual environment with `pyenv` and `venv`
  
     Start `vscode` and enter the workspace of the proxy. Then open a new terminal (`zsh`) and create the python environment:

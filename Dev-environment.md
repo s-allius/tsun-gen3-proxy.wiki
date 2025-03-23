@@ -79,7 +79,19 @@ For easy contribution here you find the recommended setup:
 
 10. Optional: install hadolint for Dockerfile checking
 
-   ```bash
-   brew install hadolint
-   ```
+    ```bash
+    brew install hadolint
+    ```
    and install the `vscode`package: `hadolint`
+
+11. Create .env file and build your first docker container or Home Assistant Add-on
+    
+    Save the `.env-example` file as `.env` to create a new file. Now set the variable in the file with your values.
+    Build a docker container:
+    ```
+    make dev
+    ```
+    or build a Home Assistant Add-on:
+    ```bash
+    make addon-dev
+    ``` 

@@ -24,7 +24,11 @@ For easy contribution here you find the recommended setup:
     ```bash
     brew install --cask docker
     ```
-4.  Install `pyenv` so we can easily switch the Python version
+4.  Install deadline and xz
+    ```bash
+    brew install readline xz
+    ```
+5.  Install `pyenv` so we can easily switch the Python version
 
     A description how to install `pyenv` you will find here: [pyenv project](https://github.com/pyenv/pyenv?tab=readme-ov-file#installation)  
     
@@ -38,7 +42,7 @@ For easy contribution here you find the recommended setup:
     echo '[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zprofile
     echo 'eval "$(pyenv init -)"' >> ~/.zprofile
     ```
-5.  Download repositories
+6.  Download repositories
 
     ```bash
     mkdir tsun
@@ -49,7 +53,7 @@ For easy contribution here you find the recommended setup:
     
     ```
 
-6.  Setup a virtual environment with `pyenv` and `venv`
+7.  Setup a virtual environment with `pyenv` and `venv`
  
     Start `vscode` and enter the workspace of the proxy. Then open a new terminal (`zsh`) and create the python environment:
     ```bash
@@ -58,7 +62,7 @@ For easy contribution here you find the recommended setup:
     pyenv exec python3 -m venv .venv
     source .venv/bin/activate
     ```
-7.  Install 'python' packages:
+8.  Install 'python' packages:
 
     ```bash
     python3 -m pip install --upgrade pip
@@ -66,9 +70,9 @@ For easy contribution here you find the recommended setup:
     python3 -m pip install -r requirements-test.txt
     ```
 
-8. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
+9. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
 
-9. Optional: install hadolint for Dockerfile checking
+10. Optional: install hadolint for Dockerfile checking
 
    ```bash
    brew install hadolint

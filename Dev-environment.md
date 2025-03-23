@@ -60,7 +60,7 @@ For easy contribution here you find the recommended setup:
     cd tsun-gen3-proxy
     code tsun.code-workspace
     ```
-    Then open a new terminal (`zsh`) and create the python environment:
+    Then open a new terminal (`zsh`) for the working-directory `tsun-gen3-proxy` and create the python environment:
     ```bash
     pyenv install 3.12.7
     pyenv local 3.12.7

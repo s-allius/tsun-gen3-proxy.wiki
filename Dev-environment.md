@@ -55,7 +55,12 @@ For easy contribution here you find the recommended setup:
 
 7.  Setup a virtual environment with `pyenv` and `venv`
  
-    Start `vscode` and enter the workspace of the proxy. Then open a new terminal (`zsh`) and create the python environment:
+    Start `vscode` and enter the workspace of the proxy:
+    ```bash
+    cd tsun-gen3-proxy
+    code tsun.code-workspace
+    ```
+    Then open a new terminal (`zsh`) and create the python environment:
     ```bash
     pyenv install 3.12.7
     pyenv local 3.12.7

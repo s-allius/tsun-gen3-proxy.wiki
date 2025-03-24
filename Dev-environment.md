@@ -75,7 +75,7 @@ For easy contribution here you find the recommended setup:
     python3 -m pip install -r requirements-test.txt
     ```
 
-9. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
+9. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`
 
 10. Optional: install hadolint for Dockerfile checking
 

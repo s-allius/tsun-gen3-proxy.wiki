@@ -17,11 +17,12 @@
 ## Screenshots
 
 * [Home-Assistant](Home-Assistant)
-  * [1 Development Setup](Dev-environment)
 
 ## Development
 
-* [Development](Dev-environment)
+* [Development](dev-docu)
+  * [1 Development Setup](Dev-environment)
+  
 * [Architecture](about-arc42)
   * [1 Introduction and Goals](01-Introduction-and-Goals)
   * [2 Architecture Constraints](02-Architecture-Constraints)

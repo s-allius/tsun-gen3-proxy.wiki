@@ -94,11 +94,11 @@ For easy contribution here you find the recommended setup:
 
 10. Optional: install hadolint for Dockerfile checking
 
-   ```bash
-   brew install hadolint
-   ```
+    ```bash
+    brew install hadolint
+    ```
 
-   and install the `vscode`package: `hadolint`
+    and install the `vscode`package: `hadolint`
 
 11. Create .env file and build your first docker container or Home Assistant Add-on
 

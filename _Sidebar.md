@@ -17,6 +17,7 @@
 ## Screenshots
 
 * [Home-Assistant](Home-Assistant)
+  * [1 Development Setup](Dev-environment)
 
 ## Development
 

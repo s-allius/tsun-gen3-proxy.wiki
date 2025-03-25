@@ -32,7 +32,13 @@ For easy contribution here you find the recommended setup:
    brew install --cask docker
    ```
 
-4. Install `pyenv` so we can easily switch the Python version
+4. Install deadline and xz
+
+   ```bash
+   brew install readline xz
+   ````
+
+5. Install `pyenv` so we can easily switch the Python version
 
    A description how to install `pyenv` you will find here: [pyenv project](https://github.com/pyenv/pyenv?tab=readme-ov-file#installation)  
 
@@ -41,17 +47,33 @@ For easy contribution here you find the recommended setup:
    Then install `pyenv` and set some environments for your shell
 
    ```bash
-   brew install pyenv   
+   brew install pyenv
+
    echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.zprofile
    echo '[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.zprofile
    echo 'eval "$(pyenv init -)"' >> ~/.zprofile
    ```
 
-5. Download repositories
+6. Download repositories
 
-6. Setup a virtual environment with `pyenv` and `venv`
+   ```bash
+   mkdir tsun
+   cd tsun
+   git clone https://github.com/s-allius/tsun-gen3-proxy.git
+   git clone https://github.com/s-allius/tsun-gen3-proxy.wiki.git
+   git clone https://github.com/s-allius/ha-addons.git
+   ```
 
-   Start `vscode` and enter the workspace of the proxy. Then open a new terminal (`zsh`) and create the python environment:
+7. Setup a virtual environment with `pyenv` and `venv`
+
+   Start `vscode` and enter the workspace of the proxy:
+
+   ```bash
+   cd tsun-gen3-proxy
+   code tsun.code-workspace
+   ```
+
+   Then open a new terminal (`zsh`) for the working-directory `tsun-gen3-proxy` and create the python environment:
 
    ```bash
    pyenv install 3.12.7
@@ -60,20 +82,35 @@ For easy contribution here you find the recommended setup:
    source .venv/bin/activate
    ```
 
-7. Install 'python' packages:
+8. Install 'python' packages:
 
-    ```bash
-    python3 -m pip install --upgrade pip
-    python3 -m pip install -r requirements.txt
-    python3 -m pip install -r requirements-test.txt
-    ```
+   ```bash
+   python3 -m pip install --upgrade pip
+   python3 -m pip install -r requirements.txt
+   python3 -m pip install -r requirements-test.txt
+   ```
 
-8. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`
+9. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`
 
-9. Optional: install hadolint for Dockerfile checking
+10. Optional: install hadolint for Dockerfile checking
 
    ```bash
    brew install hadolint
    ```
 
    and install the `vscode`package: `hadolint`
+
+1. Create .env file and build your first docker container or Home Assistant Add-on
+
+    Save the `.env-example` file as `.env` to create a new file. Now set the variable in the file with your values.
+    Build a docker container:
+
+    ```bash
+    make dev
+    ```
+
+    or build a Home Assistant Add-on:
+
+    ```bash
+    make addon-dev
+    ```

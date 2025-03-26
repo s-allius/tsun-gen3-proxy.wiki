@@ -22,6 +22,7 @@
 
 * [Development](dev-docu)
   * [1 Development Setup](Dev-environment)
+  * [2 Git Configuration](Dev-git-config)
   
 * [Architecture](about-arc42)
   * [1 Introduction and Goals](01-Introduction-and-Goals)

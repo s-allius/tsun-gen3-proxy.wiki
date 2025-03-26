@@ -19,6 +19,6 @@ git config --global pull.rebase false
 
 ## GitHub Code Verification
 
-You can additianlly add the generated key to GitHub for [commit verification][commit-verification]
+You can additionally add the generated key to GitHub for [commit verification][commit-verification]
 
 [commit-verification]: https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification#ssh-commit-signature-verification

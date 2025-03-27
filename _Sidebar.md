@@ -23,7 +23,7 @@
 * [Development](dev-docu)
   * [1 Development Setup](dev-environment)
   * [2 Git Configuration](dev-git-config)
-  * [3 Git Branch Strateegy](dev-branch-flow)
+  * [3 Git Branch Strategy](dev-branch-flow)
   
 * [Architecture](about-arc42)
   * [1 Introduction and Goals](01-Introduction-and-Goals)

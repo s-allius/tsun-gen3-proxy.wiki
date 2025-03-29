@@ -9,6 +9,7 @@
 | Implementation in Python | Python is easy to read, has high cross-platform compatibility and many standard libraries. Only the latest Python major release is supported and no downward compatibility is guaranteed. This enables the use of new features and keeps the code lean |
 | Asynchronous Design | The inverters transmit data in short phases separated by long pauses. Asynchronous programming improves performance and responsiveness and at the same time enables a low CPU load during pauses |
 | Docker | The proxy is only provided as a Docker container. This means that all dependencies are also supplied and do not have to be installed and configured individually |
+| Home Assistant<br>Add-on | The proxy is also provided as Home Assistant Add-on. An Add-on is a docker container with a defined interface to th HA supervisor. |
 | Dependencies | To minimise maintenance costs, dependency on external modules should be kept to a minimum. If possible, Python standard modules should be favoured |
 
 ## Organisational Constrains

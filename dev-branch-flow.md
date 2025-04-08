@@ -13,14 +13,14 @@ This means:
 
 For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], please.
 
-## Building Releases-Candidate
+## Building Release-Candidates
 
 1. Build a new release branch from main and name it `releases/v<Major.Minor>`
 2. Tag the version with  `v<Major.Minor.PatchLvl>-rc<No>`
 3. push tag to remote `git push --tags`
 4. make RC=<No> rc addon-rc
 
-## Building Release
+## Building a Release
 
 1. Checkout the release branch  `releases/v<Major.Minor>`
 2. Tag the version with  `v<Major.Minor.PatchLvl>-rel`

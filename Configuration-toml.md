@@ -56,6 +56,11 @@ monitor_sn | int | GEN3PLUS | mandatory | The "Monitoring SN:" can be found on<b
 modbus_polling | bool | all | optional |false: disable MODBUS polling<br>true: enable MODBUS polling (default)
 client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mode
 client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
+client_mode.forward | bool | GEN3PLUS | optional | false: disable forwarding (default)<br>true: enable forwarding to TSUN cloud
+modbus_scanning.start | int | all | optional | MODBUS scanner: start adress
+modbus_scanning.step  | int | all | optional | MODBUS scanner: step width (default:0x400)
+modbus_scanning.bytes  | int | all | optional | MODBUS scanner: no of byte to read
+sensor_list | int | GEN3PLUS | optional | no of the register definition<br>default: 0 (auto-mode)
 pv\<1..6\>.type | string | all | optional | Type of the PV module 1..6
 pv\<1..6\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..6
 

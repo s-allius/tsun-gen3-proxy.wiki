@@ -37,14 +37,14 @@ ha.entity_prefix    | string | mandatory | MQTT topic prefix for publishing inve
 ha.proxy_node_id    | string | mandatory | MQTT node id, for the proxy_node_id
 ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy instance
 
-### Inverter list
+### Inverter List
 
 keyword | type | mandatory/optional | description
 ---|:-:|:-:|---
 inverters.allow_all | bool | mandatory | true: allow inverters, even if we have no inverter<br>definition block with a matching serial number
-[inverters."\<inverters-serial\>"] | table | optional | Named index of a Inverter definition block
+[inverters."\<inverters-serial\>"] | table | optional | Named index of a inverter definition block
 
-#### Inverter definitions
+#### Inverter Definitions
 
 The inverter definition block must begin with a named index line such as `[inverters."<inverters-serial>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
 
@@ -58,11 +58,37 @@ client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mo
 client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
 client_mode.forward | bool | GEN3PLUS | optional | false: disable forwarding (default)<br>true: enable forwarding to TSUN cloud
 modbus_scanning.start | int | all | optional | MODBUS scanner: start adress
-modbus_scanning.step  | int | all | optional | MODBUS scanner: step width (default:0x400)
-modbus_scanning.bytes  | int | all | optional | MODBUS scanner: no of byte to read
+modbus_scanning.step  | int | all | optional | MODBUS scanner: step width <br>default: 0x400
+modbus_scanning.bytes  | int | all | optional | MODBUS scanner: no of byte to read<br>default: 0x10
 sensor_list | int | GEN3PLUS | optional | no of the register definition<br>default: 0 (auto-mode)
 pv\<1..6\>.type | string | all | optional | Type of the PV module 1..6
 pv\<1..6\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..6
+
+### Batterie List
+
+keyword | type | mandatory/optional | description
+---|:-:|:-:|---
+[batteries."\<serial-number\>"] | table | optional | Named index of a batterie definition block
+
+#### Batterie Definitions
+
+The batterie definition block must begin with a named index line such as `[batteries."<serial-number>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
+
+keyword | type | gen | mandatory/optional | description
+---|:-:|:-:|:-:|---
+node_id | string | all | mandatory | MQTT replacement for inverters serial number
+suggested_area | string | all | optional | Suggested installation place for home-assistant
+monitor_sn | int | GEN3PLUS | mandatory | The "Monitoring SN:" can be found on<br>a sticker enclosed with the inverter
+modbus_polling | bool | all | optional |false: disable MODBUS polling<br>true: enable MODBUS polling (default)
+client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mode
+client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
+client_mode.forward | bool | GEN3PLUS | optional | false: disable forwarding (default)<br>true: enable forwarding to TSUN cloud
+modbus_scanning.start | int | all | optional | MODBUS scanner: start adress
+modbus_scanning.step  | int | all | optional | MODBUS scanner: step width <br>default: 0x400
+modbus_scanning.bytes  | int | all | optional | MODBUS scanner: no of byte to read<br>default: 0x10
+sensor_list | int | GEN3PLUS | optional | no of the register definition<br>default: 0 (auto-mode)
+pv\<1..2\>.type | string | all | optional | Type of the PV module 1..2
+pv\<1..2\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..2
 
 ### AT+ Command Filter (for GEN3PLUS inverter only)
 

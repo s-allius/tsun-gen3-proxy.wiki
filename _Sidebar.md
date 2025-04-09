@@ -3,6 +3,7 @@
 * [Home](Home)
 * [Config](Configuration)
   * [Environment](configuration-env)
+  * [Configuration](Configuration-kword)
   * [Toml File](Configuration-toml)
   * [JSON File](Configuration-json)
 * [Operation Modes](Operation-Modes-Overview)

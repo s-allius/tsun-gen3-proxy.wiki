@@ -1,122 +1,215 @@
-# Proxy configuration
+# TOML config file
 
-## TOML config file
+The proxy can be configured via the file 'config.toml'. When the proxy is started, a file 'config.example.toml' is copied into the config directory. This file shows all possible parameters and their default values. Changes in the example file itself are not evaluated. To configure the proxy, the config.example.toml file should be renamed to config.toml. After that the corresponding values can be adjusted. To load the new configuration, the proxy must be restarted.
 
-### TSUN cloud (for GEN3 inverter only)
+The configration uses the TOML format, which aims to be easy to read due to obvious semantics.
+You find more details here: <https://toml.io/en/v1.0.0>
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-tsun.enabled | bool | mandatory | false: no connection to TSUN cloud, no updates<br>true: normal proxy operation
-tsun.host | string | mandatory | The hostname or IP address of the TSUN server<br>default: `logger.talent-monitoring.com`
-tsun.port | int<br>(1024...65535) | mandatory | The network port of the TSUN servery<br>default: `5005`
+The available keywords are defined here: [Configuration](Configuration-kword)
 
-### Solarman cloud (for GEN3PLUS inverter only)
+Example of a full config.toml file:
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-solarman.enabled | bool | mandatory | false: no connection to TSUN cloud, no updates<br>true: normal proxy operation
-solarman.host | string | mandatory | The hostname or IP address of the TSUN server<br>default: `iot.talent-monitoring.com`
-solarman.port | int<br>(1024...65535) | mandatory | The network port of the TSUN servery<br>default: `10000`
+```toml
+##########################################################################################
+###
+###          T S U N  -  G E N 3  -   P R O X Y
+### 
+###                from   Stefan Allius
+###
+##########################################################################################
+###
+###   The readme will give you an overview of the project:
+###   https://s-allius.github.io/tsun-gen3-proxy/
+###
+###   The proxy supports different operation modes. Select the proper mode 
+###   which depends on your inverter type and you inverter firmware. 
+###   Please read: 
+###   https://github.com/s-allius/tsun-gen3-proxy/wiki/Operation-Modes-Overview
+###
+###   Here you will find a description of all configuration options:
+###   https://github.com/s-allius/tsun-gen3-proxy/wiki/Configuration-toml
+###
+###   The configration uses the TOML format, which aims to be easy to read due to 
+###   obvious semantics. You find more details here: https://toml.io/en/v1.0.0
+###
+##########################################################################################
 
-### MQTT broker account
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-mqtt.host | string | mandatory | The hostname or IP address of the MQTT broker<br>default: `mqtt`
-mqtt.port | int<br>(1024...65535) | mandatory | The network port of the remote broker<br>default `1883`
-mqtt.user | string | mandatory | The username to authenticate with<br>default: `<empty>`
-mqtt.passwd | string | mandatory | The password to authenticate with<br>default: `<empty>`
+##########################################################################################
+##
+## MQTT broker configuration
+##
+## In this block, you must configure the connection to your MQTT broker and specify the
+## required credentials. As the proxy does not currently support an encrypted connection
+## to the MQTT broker, it is strongly recommended that you do not use a public broker.
+##
+## https://github.com/s-allius/tsun-gen3-proxy/wiki/Configuration-toml#mqtt-broker-account
+##
 
-### Home Assistant
+mqtt.host    = 'mqtt'   # URL or IP address of the mqtt broker
+mqtt.port    = 1883
+mqtt.user    = ''
+mqtt.passwd  = ''
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-ha.auto_conf_prefix | string | mandatory | MQTT prefix for subscribing for homeassistant status updates
-ha.discovery_prefix | string | mandatory | MQTT prefix for discovery topic
-ha.entity_prefix    | string | mandatory | MQTT topic prefix for publishing inverter values
-ha.proxy_node_id    | string | mandatory | MQTT node id, for the proxy_node_id
-ha.proxy_unique_id  | string | mandatory | MQTT unique id, to identify a proxy instance
 
-### Inverter List
+##########################################################################################
+##
+## HOME ASSISTANT
+##
+## The proxy supports the MQTT autoconfiguration of Home Assistant (HA). The default 
+## values match the HA default configuration. If you need to change these or want to use
+## a different MQTT client, you can adjust the prefixes of the MQTT topics below.
+##
+## https://github.com/s-allius/tsun-gen3-proxy/wiki/Configuration-toml#home-assistant
+##
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-inverters.allow_all | bool | mandatory | true: allow inverters, even if we have no inverter<br>definition block with a matching serial number
-[inverters."\<inverters-serial\>"] | table | optional | Named index of a inverter definition block
+ha.auto_conf_prefix = 'homeassistant'       # MQTT prefix for subscribing for homeassistant status updates
+ha.discovery_prefix = 'homeassistant'       # MQTT prefix for discovery topic 
+ha.entity_prefix    = 'tsun'                # MQTT topic prefix for publishing inverter values
+ha.proxy_node_id    = 'proxy'               # MQTT node id, for the proxy_node_id
+ha.proxy_unique_id  = 'P170000000000001'    # MQTT unique id, to identify a proxy instance
 
-#### Inverter Definitions
 
-The inverter definition block must begin with a named index line such as `[inverters."<inverters-serial>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
+##########################################################################################
+##
+## GEN3 Proxy Mode Configuration
+##
+## In this block, you can configure an optional connection to the TSUN cloud for GEN3
+## inverters. This connection is only required if you want send data to the TSUN cloud
+## to use the TSUN APPs or receive firmware updates.  
+##
+## https://github.com/s-allius/tsun-gen3-proxy/wiki/Configuration-toml#tsun-cloud-for-gen3-inverter-only
+##
 
-keyword | type | gen | mandatory/optional | description
----|:-:|:-:|:-:|---
-node_id | string | all | mandatory | MQTT replacement for inverters serial number
-suggested_area | string | all | optional | Suggested installation place for home-assistant
-monitor_sn | int | GEN3PLUS | mandatory | The "Monitoring SN:" can be found on<br>a sticker enclosed with the inverter
-modbus_polling | bool | all | optional |false: disable MODBUS polling<br>true: enable MODBUS polling (default)
-client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mode
-client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
-client_mode.forward | bool | GEN3PLUS | optional | false: disable forwarding (default)<br>true: enable forwarding to TSUN cloud
-modbus_scanning.start | int | all | optional | MODBUS scanner: start adress
-modbus_scanning.step  | int | all | optional | MODBUS scanner: step width <br>default: 0x400
-modbus_scanning.bytes  | int | all | optional | MODBUS scanner: no of byte to read<br>default: 0x10
-sensor_list | int | GEN3PLUS | optional | no of the register definition<br>default: 0 (auto-mode)
-pv\<1..6\>.type | string | all | optional | Type of the PV module 1..6
-pv\<1..6\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..6
+tsun.enabled = true   # false: disables connecting to the tsun cloud, and avoids updates
+tsun.host    = 'logger.talent-monitoring.com'
+tsun.port    = 5005
 
-### Batterie List
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-[batteries."\<serial-number\>"] | table | optional | Named index of a batterie definition block
+##########################################################################################
+##
+## GEN3PLUS Proxy Mode Configuration
+##
+## In this block, you can configure an optional connection to the TSUN cloud for GEN3PLUS
+## inverters. This connection is only required if you want send data to the TSUN cloud
+## to use the TSUN APPs or receive firmware updates.  
+##
+## https://github.com/s-allius/tsun-gen3-proxy/wiki/Configuration-toml#solarman-cloud-for-gen3plus-inverter-only
+##
+solarman.enabled = true   # false: disables connecting to the tsun cloud, and avoids updates
+solarman.host    = 'iot.talent-monitoring.com'
+solarman.port    = 10000
 
-#### Batterie Definitions
 
-The batterie definition block must begin with a named index line such as `[batteries."<serial-number>"]`. All subsequent lines are part of this block until a new block is started with a new index line with square brackets.
+##########################################################################################
+###
+### Inverter Definitions
+###
+### The proxy supports the simultaneous operation of several inverters, even of different
+### types. A configuration block must be defined for each inverter, in which all necessary
+### parameters must be specified. These depend on the operation mode used and also differ
+### slightly depending on the inverter type.
+###
+### In addition, the PV modules can be defined at the individual inputs for documentation
+### purposes, whereby these are displayed in Home Assistant.
+###
+### The proxy only accepts connections from known inverters. This can be switched off for
+### test purposes and unknown serial numbers are also accepted. 
+###
 
-keyword | type | gen | mandatory/optional | description
----|:-:|:-:|:-:|---
-node_id | string | all | mandatory | MQTT replacement for inverters serial number
-suggested_area | string | all | optional | Suggested installation place for home-assistant
-monitor_sn | int | GEN3PLUS | mandatory | The "Monitoring SN:" can be found on<br>a sticker enclosed with the inverter
-modbus_polling | bool | all | optional |false: disable MODBUS polling<br>true: enable MODBUS polling (default)
-client_mode.host | string | GEN3PLUS | optional | Inverter IP addr for client mode
-client_mode.port | int | GEN3PLUS | optional | Inverter TCP port of client-mode connection<br>default: 8899
-client_mode.forward | bool | GEN3PLUS | optional | false: disable forwarding (default)<br>true: enable forwarding to TSUN cloud
-modbus_scanning.start | int | all | optional | MODBUS scanner: start adress
-modbus_scanning.step  | int | all | optional | MODBUS scanner: step width <br>default: 0x400
-modbus_scanning.bytes  | int | all | optional | MODBUS scanner: no of byte to read<br>default: 0x10
-sensor_list | int | GEN3PLUS | optional | no of the register definition<br>default: 0 (auto-mode)
-pv\<1..2\>.type | string | all | optional | Type of the PV module 1..2
-pv\<1..2\>.manufacturer | string | all | optional | Manufacturer of the PV module 1..2
+inverters.allow_all = false   # only allow known inverters
 
-### AT+ Command Filter (for GEN3PLUS inverter only)
 
-If this configuration block follows an inverter definition block, you must use an index line with square brackets such as `[gen3plus.at_acl]` and must omit the index `gen3plus.at_acl.` in the associated lines.
+##########################################################################################
+##
+## For each GEN3 inverter, the serial number of the inverter must be mapped to an MQTT
+## definition. To do this, the corresponding configuration block is started with
+## `[Inverter.“<16-digit serial number>”]` so that all subsequent parameters are assigned
+## to this inverter. Further inverter-specific parameters (e.g. polling mode) can be set
+## in the configuration block
+##
+## The serial numbers of all GEN3 inverters start with `R17`!
+##
 
-keyword | type | mandatory/optional | description
----|:-:|:-:|---
-gen3plus.at_acl.tsun.allow | string | mandatory | List of AT commands, which are allowed
-gen3plus.at_acl.tsun.block | string | optional | List of AT commands, which will be blocked
-gen3plus.at_acl.mqtt.allow | string | mandatory | List of AT commands, which are allowed
-gen3plus.at_acl.mqtt.block | string | optional | List of AT commands, which will be blocked
+[inverters."R17xxxxxxxxxxxx1"]
+node_id = 'inv_1'            # MQTT replacement for inverters serial number  
+suggested_area = 'roof'      # suggested installation place for home-assistant
+modbus_polling = false       # Disable optional MODBUS polling for GEN3 inverter
+pv1 = {type = 'RSM40-8-395M', manufacturer = 'Risen'}   # Optional, PV module descr
+pv2 = {type = 'RSM40-8-395M', manufacturer = 'Risen'}   # Optional, PV module descr
 
-## Docker build arguments
 
-name | description
----|---
-environment | `dev` or `production`;<br>for production we remove unused commands from the container to reduce the attack surface
-SERVICE_NAME | name of the proxy, must not be changed
-VERSION | version string build from the git tag during container build
-LOG_LVL | `DEBUG`, `INFO`, `WARN`, set in container build
+##########################################################################################
+##
+## For each GEN3PLUS inverter, the serial number of the inverter must be mapped to an MQTT
+## definition. To do this, the corresponding configuration block is started with
+## `[Inverter.“<16-digit serial number>”]` so that all subsequent parameters are assigned
+## to this inverter. Further inverter-specific parameters (e.g. polling mode, client mode)
+## can be set in the configuration block
+## 
+## The serial numbers of all GEN3PLUS inverters start with `Y17` or Y47! Each GEN3PLUS
+## inverter is supplied with a “Monitoring SN:”. This can be found on a sticker enclosed
+## with the inverter.
+##
 
-## Docker compose environment variables
+[inverters."Y17xxxxxxxxxxxx1"]  # This block is also for inverters with a Y47 serial no
+monitor_sn = 2000000000      # The GEN3PLUS "Monitoring SN:"
+node_id = 'inv_2'            # MQTT replacement for inverters serial number  
+suggested_area = 'garage'    # suggested installation place for home-assistant
+modbus_polling = true        # Enable optional MODBUS polling
 
-name | description
----|---
-UID | user id for the proxy
-GID | group id for the proxy
-DNS1 | defines which DNS server the proxy use
-DNS2 | defines a backup DNS server for the proxy
-TZ | timezone e.g. `Europe/Brussels`<br>❗This should be determined by the host operating system of your<br>Docker Engine and is mandatory for GEN3 inverter
-PROJECT_DIR | common base path
+# if your inverter supports SSL connections you must use the client_mode. Pls, uncomment
+# the next line and configure the fixed IP of your inverter
+#client_mode = {host = '192.168.0.1', port = 8899, forward = true}  
+
+pv1 = {type = 'RSM40-8-410M', manufacturer = 'Risen'}   # Optional, PV module descr
+pv2 = {type = 'RSM40-8-410M', manufacturer = 'Risen'}   # Optional, PV module descr
+pv3 = {type = 'RSM40-8-410M', manufacturer = 'Risen'}   # Optional, PV module descr
+pv4 = {type = 'RSM40-8-410M', manufacturer = 'Risen'}   # Optional, PV module descr
+
+
+##########################################################################################
+##
+## For each GEN3PLUS energy storage system, the serial number  must be mapped to an MQTT
+## definition. To do this, the corresponding configuration block is started with
+## `[batteries.“<16-digit serial number>”]` so that all subsequent parameters are assigned
+## to this energy storage system. Further device-specific parameters (e.g. polling mode,
+## client mode) can be set in the configuration block
+## 
+## The serial numbers of all GEN3PLUS energy storage systems/batteries start with `410`!
+## Each GEN3PLUS device is supplied with a “Monitoring SN:”. This can be found on a 
+## sticker enclosed with the inverter.
+##
+
+[batteries."4100000000000001"]
+monitor_sn = 3000000000      # The GEN3PLUS "Monitoring SN:"
+node_id = 'bat_1'            # MQTT replacement for devices serial number  
+suggested_area = ''garage'   # suggested installation place for home-assistant
+modbus_polling = true        # Enable optional MODBUS polling
+
+# if your inverter supports SSL connections you must use the client_mode. Pls, uncomment
+# the next line and configure the fixed IP of your inverter
+#client_mode = {host = '192.168.0.1', port = 8899, forward = true}  
+
+pv1 = {type = 'RSM40-8-410M', manufacturer = 'Risen'}   # Optional, PV module descr
+pv2 = {type = 'RSM40-8-410M', manufacturer = 'Risen'}   # Optional, PV module descr
+
+
+##########################################################################################
+###
+### If the proxy mode is configured, commands from TSUN can be sent to the inverter via
+### this connection or parameters (e.g. network credentials) can be queried. Filters can
+### then be configured for the AT+ commands from the TSUN Cloud so that only certain
+### accesses are permitted.
+###
+### An overview of all known AT+ commands can be found here:
+### https://github.com/s-allius/tsun-gen3-proxy/wiki/AT--commands
+###
+
+[gen3plus.at_acl]
+tsun.allow = ['AT+Z', 'AT+UPURL', 'AT+SUPDATE']   # allow this for TSUN access
+tsun.block = []                                   
+mqtt.allow = ['AT+']                              # allow all via mqtt
+mqtt.block = []
+
+```

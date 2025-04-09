@@ -1,6 +1,9 @@
 # JSON config file
 
 The proxy also acepts configuration files in the well known [json-format][json-docs].
+
+The available keywords are defined here: [Configuration](Configuration-kword)
+
 In addition to the standard, the proxy also supports dotted keyword notation. This is useful for deeply nested structures.
 
 Example in standard JSON format:

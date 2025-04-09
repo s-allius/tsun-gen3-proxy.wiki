@@ -105,23 +105,3 @@ gen3plus.at_acl.tsun.allow | string | mandatory | List of AT commands, which are
 gen3plus.at_acl.tsun.block | string | optional | List of AT commands, which will be blocked
 gen3plus.at_acl.mqtt.allow | string | mandatory | List of AT commands, which are allowed
 gen3plus.at_acl.mqtt.block | string | optional | List of AT commands, which will be blocked
-
-## Docker build arguments
-
-name | description
----|---
-environment | `dev` or `production`;<br>for production we remove unused commands from the container to reduce the attack surface
-SERVICE_NAME | name of the proxy, must not be changed
-VERSION | version string build from the git tag during container build
-LOG_LVL | `DEBUG`, `INFO`, `WARN`, set in container build
-
-## Docker compose environment variables
-
-name | description
----|---
-UID | user id for the proxy
-GID | group id for the proxy
-DNS1 | defines which DNS server the proxy use
-DNS2 | defines a backup DNS server for the proxy
-TZ | timezone e.g. `Europe/Brussels`<br>❗This should be determined by the host operating system of your<br>Docker Engine and is mandatory for GEN3 inverter
-PROJECT_DIR | common base path

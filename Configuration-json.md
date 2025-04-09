@@ -3,20 +3,24 @@
 The proxy also acepts configuration files in the well known [json-format][json-docs].
 In addition to the standard, the proxy also supports dotted keyword notation. This is useful for deeply nested structures.
 
-Example in standard format:
+Example in standard JSON format:
 
 ```json
 {
     "gen3plus": {
-        "at_acl.mqtt.block": [
-            "AT+SUPDATE",
-            "AT+"
-        ]
+        "at_acl":{
+            "mqtt": {
+                "block": [
+                "AT+SUPDATE",
+                "AT+"
+                ]
+            }
+        }
     }
 }
 ```
 
-Example with dotted keyword notation:
+Same example with dotted keyword notation:
 
 ```json
 {

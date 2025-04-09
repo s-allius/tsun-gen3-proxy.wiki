@@ -1,10 +1,11 @@
 # Proxy configuration
 
 The keywords defined in the following tables are available for configuring the proxy. Either the TOML or the JSON format can be used for setting. In the Home Assistant add-on, only the values for the devices can be set in a text box. All other values can be set via the UI.
+
 You can find more information and examples of the individual formats here:
 
-* [Toml File](Configuration-toml)
-* [JSON File](Configuration-json)
+* [TOML config file](Configuration-toml)
+* [JSON config file](Configuration-json)
 
 ## TSUN cloud (for GEN3 inverter only)
 

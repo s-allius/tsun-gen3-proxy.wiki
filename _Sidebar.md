@@ -4,6 +4,7 @@
 * [Config](Configuration)
   * [Environment](configuration-env)
   * [Toml File](Configuration-toml)
+  * [JSON File](Configuration-json)
 * [Operation Modes](Operation-Modes-Overview)
   * [Server Mode over Port 5005](Operation-Modes-Server-Mode-Port-5005)
   * [Server Mode over Port 10000](Operation-Modes-Server-Mode-Port-10000)

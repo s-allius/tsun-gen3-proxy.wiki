@@ -9,7 +9,7 @@ The `Options` block is used to configure the proxy. You can switch between a UI 
 
 The syntax of the entries is checked and converted into a config.json file, which is then read when the proxy is started. Incorrect configurations cannot be saved.
 
-More details on configuring the add-on can be found here: [Configuration procedure for the Home Assistant Add-on variant][addon-config-details]
+More details on configuring the add-on can be found here: [Configuration procedure for the Home Assistant Add-on variant][addon-config-details] and in the [Config Reference](Configuration-kword)
 
 **Note**: _Remember to restart the add-on when the configuration is changed._
 

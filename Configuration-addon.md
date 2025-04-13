@@ -13,22 +13,6 @@ More details on configuring the add-on can be found here: [Configuration procedu
 
 **Note**: _Remember to restart the add-on when the configuration is changed._
 
-## Example add-on configuration after installation
-
-```yaml
-inverters:
-  - serial: R17E760702080400
-    node_id: PV-Garage
-    suggested_area: Garage
-    modbus_polling: false
-    pv1.manufacturer: Shinefar
-    pv1.type: SF-M18/144550
-    pv2.manufacturer: Shinefar
-    pv2.type: SF-M18/144550
-```
-
-**Note**: _This is just an example, you need to replace the values with your own!_
-
 ## Example add-on configuration for GEN3PLUS inverters
 
 ```yaml
@@ -50,6 +34,8 @@ inverters:
     pv4.manufacturer: Shinefar
     pv4.type: SF-M18/144550
 ```
+
+**Note**: _This is just an example, you need to replace the values with your own!_
 
 ## Example add-on configuration for GEN3PLUS energie storages
 

@@ -18,7 +18,11 @@ For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], p
 1. Build a new release branch from main and name it `releases/v<Major.Minor>`
 2. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>`
 3. Push tag to remote `git push --tags`
-4. Build Container `make RC=<No> addon-rc rc`
+4. Build Container
+
+   ```bash
+   make RC=<No> clean addon-rc rc
+   ```
 
 ## Building a Release
 

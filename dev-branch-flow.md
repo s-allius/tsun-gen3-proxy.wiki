@@ -16,16 +16,17 @@ For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], p
 ## Building Release-Candidates
 
 1. Build a new release branch from main and name it `releases/v<Major.Minor>`
-2. Tag the version with  `v<Major.Minor.PatchLvl>-rc<No>`
-3. push tag to remote `git push --tags`
-4. make RC=<No> rc addon-rc
+2. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>`
+3. Push tag to remote `git push --tags`
+4. Build Container `make RC=<No> addon-rc rc`
 
 ## Building a Release
 
-1. Checkout the release branch  `releases/v<Major.Minor>`
-2. Tag the version with  `v<Major.Minor.PatchLvl>-rel`
-3. push tag to remote `git push --tags`
-4. make rel addon-rel
+1. Update Changelog and merge this to the main and release branch
+2. Checkout the release branch  `releases/v<Major.Minor>`
+3. Tag the version with  `git tag v<Major.Minor.Patch>-rel -m "Version <Major.Minor.Patch>-rel"`
+4. Push tag to remote `git push --tags`
+5. Build container `make addon-rel rel`
 
 [gitlab-flow]: https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/
 [gitlab-flow-practices]: https://about.gitlab.com/topics/version-control/what-are-gitlab-flow-best-practices/

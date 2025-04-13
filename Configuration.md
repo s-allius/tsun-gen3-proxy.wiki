@@ -24,7 +24,13 @@ The 6 steps for creating the configuration are as follows:
 5. read `/data/options.json`
 6. NOT USED
 
-If you want to set additional configuration values that are not supported by the add-on administration, you can create a `config.json` or `config.toml` file in the `/homeassistant/tsun-proxy/` directory.
+If you want to set additional configuration values that are not supported by the add-on administration, you can create a `config.json` or `config.toml` file and put this into `/addon_configs/{REPO}_<your addon's slug>` directory of your HA machine. This directory will be mapped into the Add-on as `/homeassistant/tsun-proxy/` directory. So the proxy can read the `config.json` or `config.toml` file. This will be logged in the protkoll of the Add-on during the start.
+If the add-on is installed locally, `{REPO}` will be local. If the add-on is installed from a Github repository, {REPO} is a hashed identifier generated from the GitHub repository's. The `<your addon's slug>` depends of the version you have installed.
+
+You will find this information on the `Info` page of you running Add-on under `hostname`:
+<img alt="Add-on info page showing the hostname of the container" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/tsun-proxy-hostname.jpeg">
+
+So for this dev version the complete path will be: `/addon_configs/c676133d_tsun-proxy-dev/config.json`
 
 ## Configuration procedure for the prebuild docker container
 

@@ -26,7 +26,7 @@ For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], p
 2. Checkout the release branch  `releases/v<Major.Minor>`
 3. Tag the version with  `git tag v<Major.Minor.Patch>-rel -m "Version <Major.Minor.Patch>-rel"`
 4. Push tag to remote `git push --tags`
-5. Build container `make addon-rel rel`
+5. Build container ```make clean addon-rel rel```
 
 [gitlab-flow]: https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/
 [gitlab-flow-practices]: https://about.gitlab.com/topics/version-control/what-are-gitlab-flow-best-practices/

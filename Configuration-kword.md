@@ -6,7 +6,7 @@ You can find more information and examples of the individual formats here:
 
 * [TOML config file](Configuration-toml)
 * [JSON config file](Configuration-json)
-* [Home Assitans Add-on config (YAML)](Configuration-addon)
+* [Home Assistant Add-on config (YAML)](Configuration-addon)
 
 ## TSUN cloud (for GEN3 inverter only)
 

@@ -5,7 +5,7 @@
   * [Environment](configuration-env)
   * [TOML Configuration](Configuration-toml)
   * [JSON Configuration](Configuration-json)
-  * [Home Assitans Add-on config (YAML)](Configuration-addon)
+  * [Home Assistant Add-on config (YAML)](Configuration-addon)
   * [Config Reference](Configuration-kword)
 * [Operation Modes](Operation-Modes-Overview)
   * [Server Mode over Port 5005](Operation-Modes-Server-Mode-Port-5005)

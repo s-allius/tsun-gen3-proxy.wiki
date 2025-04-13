@@ -13,7 +13,7 @@ The lowest priority is therefore an Env variable and the highest a toml file, wh
 
 ## Configuration procedure for the Home Assistant Add-on variant
 
-If the proxy is operated as an HA add-on, the configuration is created in the add-on administration and transferred to the proxy as a json file (`/data/options.json`).
+If the proxy is operated as an HA add-on, the configuration is created in the [add-on administration](Configuration-addon) and transferred to the proxy as a json file (`/data/options.json`).
 
 The 6 steps for creating the configuration are as follows:
 

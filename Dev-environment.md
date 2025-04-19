@@ -3,7 +3,7 @@
 For easy contribution here you find the recommended setup:
 
 1. Update or install Homebrew
-   Check and update your home-brew:
+   On MacOS you should use `home-brew` for installing the required tools. Before you install new things, please check your installation and update `home-brew`:
 
    ```bash
    brew doctor
@@ -32,7 +32,11 @@ For easy contribution here you find the recommended setup:
    brew install --cask docker
    ```
 
-4. Install deadline and xz
+   In this project we build multiarch container and use attestations. Please check if you have to enable cantainerd usage on your system for supporting this:
+
+   <img alt="Enable containerd for attestations" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/docker-sttestations.jpg">
+
+4. Install readline and xz
 
    ```bash
    brew install readline xz
@@ -41,8 +45,6 @@ For easy contribution here you find the recommended setup:
 5. Install `pyenv` so we can easily switch the Python version
 
    A description how to install `pyenv` you will find here: [pyenv project](https://github.com/pyenv/pyenv?tab=readme-ov-file#installation)  
-
-   On MacOs you should use `home-brew`. Before you install new things, please check your installation and update `home-brew`.
 
    Then install `pyenv` and set some environments for your shell
 
@@ -82,12 +84,10 @@ For easy contribution here you find the recommended setup:
    source .venv/bin/activate
    ```
 
-8. Install 'python' packages:
+8. Install the required python packages:
 
    ```bash
-   python3 -m pip install --upgrade pip
-   python3 -m pip install -r requirements.txt
-   python3 -m pip install -r requirements-test.txt
+   make install
    ```
 
 9. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`

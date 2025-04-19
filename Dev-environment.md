@@ -34,7 +34,7 @@ For easy contribution here you find the recommended setup:
 
    In this project we build multiarch container and use attestations. Please check if you have to enable cantainerd usage on your system for supporting this:
 
-   <img alt="Enable containerd for attestations" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/docker-sttestations.jpg">
+   <img alt="Enable containerd for attestations" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/docker-attestations.jpeg">
 
 4. Install readline and xz
 
@@ -90,7 +90,7 @@ For easy contribution here you find the recommended setup:
    make install
    ```
 
-9. Install `vscode` packages: `Python`, `Pylance`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`
+9. Install `vscode` packages: `Python`, `Pylance`, `Python Debugger`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`, `Better Jinja`, `Git Graph`
 
 10. Optional: install hadolint for Dockerfile checking
 

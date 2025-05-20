@@ -368,6 +368,14 @@ As the self-consumption of the inverter remains constant and is deducted from th
 
 ❗Attention: This value is permanently stored in the inverter flash and is therefore not suitable for control tasks. Very frequent writing can destroy the inverter.
 
+## Batterie System Output Power
+
+The proxy listen on:
+
+\<ha.entity_prefix>/\<node_id>/dcu_power
+
+and expects a payload in the form of a float value in the range from 100.0 to 800.0. This payload value specifies the output power for the DCU batterie system in Watt.
+
 ## MODBUS Register
 
 The proxy listens on:

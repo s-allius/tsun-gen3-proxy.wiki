@@ -1,6 +1,8 @@
 # The TSUN-Gen3-Proxy
 
 * [Home](Home)
+* [Install](Installation)
+  * [AdGuard Configuration](Installation-AdGuard)
 * [Config](Configuration)
   * [Environment](configuration-env)
   * [TOML Configuration](Configuration-toml)

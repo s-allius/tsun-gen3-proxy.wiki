@@ -6,7 +6,7 @@ The proxy can be set up and operated as a Docker container in various scenarios,
 
 ### Requirements for Home Assistant Add-on Installation
 
-Home Assistant runs on Home Assistant OS or Supervised. Container and Core installations do not support add-ons.
+Home Assistant add-ons run on Home Assistant OS or Supervised. Container and Core installations do not support add-ons.
 The option of looping the proxy into the connection between the device and the TSUN cloud. For this I recommend the use of the AdGuard add-on.
 
 1. [Install and configure AdGuard](Installation-AdGuard)

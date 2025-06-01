@@ -16,9 +16,10 @@ For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], p
 ## Building Release-Candidates
 
 1. Build a new release branch from main and name it `releases/v<Major.Minor>`
-2. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>`
-3. Push tag to remote `git push --tags`
-4. Build Container
+2. check the version in `.version` file
+3. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>`
+4. Push tag to remote `git push --tags`
+5. Build Container
 
    ```bash
    make RC=<No> clean addon-rc rc
@@ -27,10 +28,11 @@ For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], p
 ## Building a Release
 
 1. Update Changelog and merge this to the main and release branch
-2. Checkout the release branch  `releases/v<Major.Minor>`
-3. Tag the version with  `git tag v<Major.Minor.Patch>-rel -m "Version <Major.Minor.Patch>-rel"`
-4. Push tag to remote `git push --tags`
-5. Build container
+2. check the version in `.version` file and merge this to the main and release branch 
+3. Checkout the release branch  `releases/v<Major.Minor>`
+4. Tag the version with  `git tag v<Major.Minor.Patch>-rel -m "Version <Major.Minor.Patch>-rel"`
+5. Push tag to remote `git push --tags`
+6. Build container
 
    ```bash
    make clean addon-rel rel

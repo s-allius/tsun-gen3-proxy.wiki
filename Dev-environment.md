@@ -36,10 +36,10 @@ For easy contribution here you find the recommended setup:
 
    <img alt="Enable containerd for attestations" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/docker-attestations.jpeg">
 
-4. Install readline and xz
+4. Install readline, xz and get text
 
    ```bash
-   brew install readline xz
+   brew install readline xz gettext
    ````
 
 5. Install `pyenv` so we can easily switch the Python version

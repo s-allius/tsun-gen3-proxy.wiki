@@ -36,7 +36,7 @@ For easy contribution here you find the recommended setup:
 
    <img alt="Enable containerd for attestations" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/docker-attestations.jpeg">
 
-4. Install readline, xz and get text
+4. Install readline, xz and gettext
 
    ```bash
    brew install readline xz gettext
@@ -75,24 +75,15 @@ For easy contribution here you find the recommended setup:
    code tsun.code-workspace
    ```
 
-   Then open a new terminal (`zsh`) for the working-directory `tsun-gen3-proxy` and create the python environment:
-
-   ```bash
-   pyenv install 3.12.7
-   pyenv local 3.12.7
-   pyenv exec python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-8. Install the required python packages:
+   Then open a new terminal (`zsh`) for the working-directory `tsun-gen3-proxy` and create the python environment with the required python packages:
 
    ```bash
    make install
    ```
 
-9. Install `vscode` packages: `Python`, `Pylance`, `Python Debugger`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`, `Better Jinja`, `Git Graph`
+8. Install `vscode` packages: `Python`, `Pylance`, `Python Debugger`, `Docker`, `Flake8`, `yUML`, `Markdown All In One`, `markdownlint`, `Coverage Gutters`, `GitHub Pull Requests`, `Better Jinja`, `Git Graph`
 
-10. Optional: install hadolint for Dockerfile checking
+9. Optional: install hadolint for Dockerfile checking
 
     ```bash
     brew install hadolint
@@ -100,7 +91,7 @@ For easy contribution here you find the recommended setup:
 
     and install the `vscode`package: `hadolint`
 
-11. Create .env file and build your first docker container or Home Assistant Add-on
+10. Create .env file and build your first docker container or Home Assistant Add-on
 
     Save the `.env-example` file as `.env` to create a new file. Now set the variable in the file with your values.
     Build a docker container:

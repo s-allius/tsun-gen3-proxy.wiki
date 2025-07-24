@@ -15,8 +15,8 @@ For easy contribution here you find the recommended setup:
    ```bash
    xcode-select --install
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   echo >> /Users/sallius/.zprofile
-   echo 'eval "$(/usr/local/bin/brew shellenv)"' >> /Users/sallius/.zprofile
+   echo >> ~/.zprofile
+   echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zprofile
    eval "$(/usr/local/bin/brew shellenv)"
    ```
 

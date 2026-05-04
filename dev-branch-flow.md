@@ -17,7 +17,7 @@ For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], p
 
 1. Build a new release branch from main and name it `releases/v<Major.Minor>`
 2. check the version in `.version` file
-3. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>`
+3. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>"`
 4. Push tag to remote `git push --tags`
 5. Build Container
 

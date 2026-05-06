@@ -26,7 +26,7 @@ For further details, please refer to the [GitLab Flow Best Practices][gitlab-flo
 4. Push the tag to remote:
    `git push --tags`
 
-> **Note:** Pushing a tag triggers a GitHub Workflow. This workflow builds the proxy as a Docker container and a Home Assistant app, signs both, and automatically creates a Pull Request to update the Home Assistant repository.
+> **Note:** Pushing a tag triggers a GitHub Workflow. This workflow builds the proxy as a Docker container and a Home Assistant app, signs both, and automatically creates a Pull Request to update the [Home Assistant repository][ha_repro].
 
 ---
 
@@ -40,7 +40,8 @@ For further details, please refer to the [GitLab Flow Best Practices][gitlab-flo
 5. Push the tag to remote:
    `git push --tags`
 
-> **Note:** Pushing a tag triggers a GitHub Workflow. This workflow builds the proxy as a Docker container and a Home Assistant app, signs both, and automatically creates a Pull Request to update the Home Assistant repository.
+> **Note:** Pushing a tag triggers a GitHub Workflow. This workflow builds the proxy as a Docker container and a Home Assistant app, signs both, and automatically creates a Pull Request to update the [Home Assistant repository][ha_repro].
 
 [gitlab-flow]: https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/
 [gitlab-flow-practices]: https://about.gitlab.com/topics/version-control/what-are-gitlab-flow-best-practices/
+[ha_repro]:https://github.com/s-allius/ha-addons

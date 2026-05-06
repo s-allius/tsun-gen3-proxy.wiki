@@ -1,42 +1,46 @@
-# Git Branch Strategy
+# Git Branching Strategy
 
-We use the well known [GitLab Flow][gitlab-flow] as branching and merching strategy.
-This means:
+We follow the [GitLab Flow][gitlab-flow] as our standard branching and merging strategy.
 
-- our main branch is always "production ready"
-- we don't push directly into main
-- we use feature branches for bugfix and feature development
-- for releases we use release branches. The naming is `releases/v<Major.Minor>`
-  - release will be tagged with `v<Major.Minor>.0`
-  - release update will be tagged with `v<Major.Minor.UpdateNumber>`
-  - no Rebase or Squash merges into release branches
+## Core Principles
 
-For more details read the [GitLab Flow Best Practices][gitlab-flow-practices], please.
+- The **main** branch is always "production ready."
+- No direct pushes to **main**.
+- Use **feature branches** for all bug fixes and feature development.
+- Use **release branches** for production releases.
+  - Naming convention: `releases/v<Major.Minor>`
+  - Initial releases are tagged: `v<Major.Minor>.0`
+  - Subsequent updates are tagged: `v<Major.Minor.Patch>`
+  - **No** Rebase or Squash merges into release branches to maintain a clean history.
 
-## Building Release-Candidates
+For further details, please refer to the [GitLab Flow Best Practices][gitlab-flow-practices].
 
-1. Build a new release branch from main and name it `releases/v<Major.Minor>`
-2. check the version in `.version` file
-3. Tag the version with  `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>"`
-4. Push tag to remote `git push --tags`
-5. Build Container
+---
 
-   ```bash
-   make RC=<No> clean addon-rc rc
-   ```
+## Building Release Candidates
 
-## Building a Release
+1. Create a new release branch from `main`: `releases/v<Major.Minor>`
+2. Verify the version in the `.version` file.
+3. Tag the version:
+   `git tag v<Major.Minor.Patch>-rc<No> -m "Version <Major.Minor.Patch>-rc<No>"`
+4. Push the tag to remote:
+   `git push --tags`
 
-1. Update Changelog and merge this to the main and release branch
-2. check the version in `.version` file and merge this to the main and release branch 
-3. Checkout the release branch  `releases/v<Major.Minor>`
-4. Tag the version with  `git tag v<Major.Minor.Patch>-rel -m "Version <Major.Minor.Patch>-rel"`
-5. Push tag to remote `git push --tags`
-6. Build container
+> **Note:** Pushing a tag triggers a GitHub Workflow. This workflow builds the proxy as a Docker container and a Home Assistant app, signs both, and automatically creates a Pull Request to update the Home Assistant repository.
 
-   ```bash
-   make clean addon-rel rel
-   ```
+---
+
+## Building a Final Release
+
+1. Update the **Changelog** and merge the changes into both `main` and the respective `release` branch.
+2. Verify the version in the `.version` file and ensure it is synced across `main` and the `release` branch.
+3. Switch to the release branch: `git checkout releases/v<Major.Minor>`
+4. Tag the final version:
+   `git tag v<Major.Minor.Patch>-rel -m "Version <Major.Minor.Patch>-rel"`
+5. Push the tag to remote:
+   `git push --tags`
+
+> **Note:** Pushing a tag triggers a GitHub Workflow. This workflow builds the proxy as a Docker container and a Home Assistant app, signs both, and automatically creates a Pull Request to update the Home Assistant repository.
 
 [gitlab-flow]: https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/
 [gitlab-flow-practices]: https://about.gitlab.com/topics/version-control/what-are-gitlab-flow-best-practices/

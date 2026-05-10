@@ -1,11 +1,11 @@
 # Home Assistant App Configuration
 
-Each add-on in Home Assistant  has a `Configuration` page to configure it. This configuration is
-devided into two blocks `Options` and `Network`.
+Each add-on in Home Assistant has a `Configuration` page to configure it. This configuration is
+divided into two blocks `Options` and `Network`.
 
 In the `Network` block, you can change the TCP ports on which the Proxy waits for incoming device connections.
 
-The `Options` block is used to configure the proxy. You can switch between a UI version and a YAML configuration (-> three dots in the top right-hand corner). The configuration for inverters or battery devices is also displayed as a YAML text field in the UI version.
+The `Options` block is used to configure the proxy. You can switch between a UI version and a YAML configuration (→ three dots in the top right-hand corner). The configuration for inverters or battery devices is also displayed as a YAML text field in the UI version.
 
 The syntax of the entries is checked and converted into a config.json file, which is then read when the proxy is started. Incorrect configurations cannot be saved.
 
@@ -37,7 +37,7 @@ inverters:
 
 **Note**: _This is just an example, you need to replace the values with your own!_
 
-## Example add-on configuration for GEN3PLUS energie storages
+## Example add-on configuration for GEN3PLUS energy storages
 
 ```yaml
 batteries:

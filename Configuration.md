@@ -2,32 +2,32 @@
 
 The proxy requires some settings for operation, which can be taken from various sources. The internal default configuration is always read first. This contains all mandatory values and sensible default values. Other files, if available, are then parsed and the configuration is supplemented or replaced with the new values:
 
-1. read `default_config.toml`from the source dir
+1. read `default_config.toml` from the source directory
 2. read [env values](Configuration-env)
 3. read [`config.json`](Configuration-json) from the `config dir`
 4. read [`config.toml`](Configuration-toml) from the `config dir`
-5. read json-file specified by the `--json_config` cli argument
-6. read toml-file specified by the `--toml_config` cli argument
+5. read JSON-file specified by the `--json_config` command line argument
+6. read TOML-file specified by the `--toml_config` command line argument
 
 The lowest priority is therefore an Env variable and the highest a toml file, which is passed to the CLI.
 
 ## Configuration procedure for the Home Assistant App variant
 
-If the proxy is operated as an HA add-on, the configuration is created in the [add-on administration](Configuration-addon) and transferred to the proxy as a json file (`/data/options.json`).
+If the proxy is operated as an HA App, the configuration is created in the [app administration](Configuration-addon) and transferred to the proxy as a json file (`/data/options.json`).
 
 The 6 steps for creating the configuration are as follows:
 
-1. read `default_config.toml`from the source dir
-2. read [env values](Configuration-env) to get the MQTT configuration for HA's mosquitto setup
+1. read `default_config.toml` from the source directory
+2. read [env values](Configuration-env) to get the MQTT configuration for HA's mosquito setup
 3. read `/homeassistant/tsun-proxy/config.json` if exists
 4. read `/homeassistant/tsun-proxy/config.toml` if exists
 5. read `/data/options.json`
 6. NOT USED
 
-If you want to set additional configuration values that are not supported by the add-on administration, you can create a `config.json` or `config.toml` file and put this into `/addon_configs/{REPO}_<your addon's slug>` directory of your HA machine. This directory will be mapped into the add-on as `/homeassistant/tsun-proxy/` directory. So the proxy can read the `config.json` or `config.toml` file. This will be logged in the protkoll of the add-on during the start.
-If the add-on is installed locally, `{REPO}` will be local. If the add-on is installed from a Github repository, {REPO} is a hashed identifier generated from the GitHub repository's. The `<your addon's slug>` depends of the version you have installed.
+If you want to set additional configuration values that are not supported by the app administration, you can create a `config.json` or `config.toml` file and put this into `/addon_configs/{REPO}_<your addon's slug>` directory of your HA machine. This directory will be mapped into the app as `/homeassistant/tsun-proxy/` directory. So the proxy can read the `config.json` or `config.toml` file. This will be logged in the protocol of the app during the start.
+If the app is installed locally, `{REPO}` will be local. If the app is installed from a GitHub repository, {REPO} is a hashed identifier generated from the GitHub repository's. The `<your addon's slug>` depends on the version you have installed.
 
-You will find this information on the `Info` page of you running add-on under `hostname`:
+You will find this information on the `Info` page of you running app under `hostname`:
 <img alt="App info page showing the hostname of the container" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/tsun-proxy-hostname.jpeg">
 
 So for this dev version the complete path will be: `/addon_configs/c676133d_tsun-proxy-dev/config.json`
@@ -36,7 +36,7 @@ So for this dev version the complete path will be: `/addon_configs/c676133d_tsun
 
 The 6 steps for creating the configuration are as follows:
 
-1. read `default_config.toml`from the source dir
+1. read `default_config.toml` from the source directory
 2. read [env values](Configuration-env)
 3. read `/home/tsun-proxy/config.json` if exists
 4. read `/home/tsun-proxy/config.toml` if exists

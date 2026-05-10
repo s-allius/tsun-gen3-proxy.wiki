@@ -3,7 +3,7 @@
 For easy contribution here you find the recommended setup:
 
 1. Update or install Homebrew
-   On MacOS you should use `home-brew` for installing the required tools. Before you install new things, please check your installation and update `home-brew`:
+   On macOS you should use `home-brew` for installing the required tools. Before you install new things, please check your installation and update `home-brew`:
 
    ```bash
    brew doctor
@@ -32,7 +32,7 @@ For easy contribution here you find the recommended setup:
    brew install --cask docker
    ```
 
-   In this project we build multiarch container and use attestations. Please check if you have to enable cantainerd usage on your system for supporting this:
+   In this project we build multi-arch container and use attestations. Please check if you have to enable containerd usage on your system for supporting this:
 
    <img alt="Enable containerd for attestations" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/docker-attestations.jpeg">
 
@@ -66,7 +66,7 @@ For easy contribution here you find the recommended setup:
    git clone https://github.com/s-allius/ha-addons.git
    ```
 
-7. Setup a virtual environment with `pyenv` and `venv`
+7. Set up a virtual environment with `pyenv` and `venv`
 
    Start `vscode` and enter the workspace of the proxy:
 

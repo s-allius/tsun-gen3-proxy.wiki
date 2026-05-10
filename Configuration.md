@@ -11,7 +11,7 @@ The proxy requires some settings for operation, which can be taken from various 
 
 The lowest priority is therefore an Env variable and the highest a toml file, which is passed to the CLI.
 
-## Configuration procedure for the Home Assistant Add-on variant
+## Configuration procedure for the Home Assistant App variant
 
 If the proxy is operated as an HA add-on, the configuration is created in the [add-on administration](Configuration-addon) and transferred to the proxy as a json file (`/data/options.json`).
 
@@ -28,7 +28,7 @@ If you want to set additional configuration values that are not supported by the
 If the add-on is installed locally, `{REPO}` will be local. If the add-on is installed from a Github repository, {REPO} is a hashed identifier generated from the GitHub repository's. The `<your addon's slug>` depends of the version you have installed.
 
 You will find this information on the `Info` page of you running add-on under `hostname`:
-<img alt="Add-on info page showing the hostname of the container" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/tsun-proxy-hostname.jpeg">
+<img alt="App info page showing the hostname of the container" src="https://github.com/s-allius/tsun-gen3-proxy/wiki/images/tsun-proxy-hostname.jpeg">
 
 So for this dev version the complete path will be: `/addon_configs/c676133d_tsun-proxy-dev/config.json`
 

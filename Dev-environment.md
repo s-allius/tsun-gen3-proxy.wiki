@@ -91,7 +91,7 @@ For easy contribution here you find the recommended setup:
 
     and install the `vscode`package: `hadolint`
 
-10. Create .env file and build your first docker container or Home Assistant Add-on
+10. Create .env file and build your first docker container or Home Assistant App
 
     Save the `.env-example` file as `.env` to create a new file. Now set the variable in the file with your values.
     Build a docker container:
@@ -100,7 +100,7 @@ For easy contribution here you find the recommended setup:
     make dev
     ```
 
-    or build a Home Assistant Add-on:
+    or build a Home Assistant App:
 
     ```bash
     make addon-dev

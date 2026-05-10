@@ -13,7 +13,7 @@ Test the setup with tools like nslookup or AdGuard's Query Log.
 
 1. **Install AdGuard Home**:
    - Open **Supervisor** in Home Assistant.
-   - Go to the **Add-on Store** and install **AdGuard Home**.
+   - Go to the **App Store** and install **AdGuard Home**.
 2. **Start AdGuard Home**:
    - Start the add-on and open its web interface (`http://<Home Assistant IP>:3000`).
 3. **Configure AdGuard**:

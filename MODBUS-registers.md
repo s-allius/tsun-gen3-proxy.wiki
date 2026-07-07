@@ -13,10 +13,12 @@ The registers can be read with the proxy from version 0.8.0. In addition, the pr
 | 0x2003 | uInt16LE | Work Mode              | -   | -    |
 | 0x2007 | uInt16LE | Max Design Power       | W   | 1    |
 | 0x2008 | uInt16LE | Rated Level            | -   | -    |
-| 0x2009 | uInt16LE | Input Coeffizient      | %   | 100/1024 |
-| 0x202c | uInt16LE | Output Coeffizient     | %   | 100/1024 |
+| 0x2009 | uInt16LE | Input Coefficient      | %   | 100/1024 |
+| 0x202c | uInt16LE | Output Coefficient     | %   | 100/1024 |
 |        |          |                        |     |      |
 | 0x3000 | uInt16LE | Inverter Status        | -   | -    |
+| 0x3003 | uInt16LE | Event Alarms           | -   | -    |
+| 0x3004 | uInt16LE | Event Faults           | -   | -    |
 | 0x3008 | uInt16LE | Version BCD coded      | -   | -    |
 | 0x3009 | uInt16LE | Grid Voltage           | V   | 0.1  |
 | 0x300a | uInt16LE | Grid Current           | A   | 0.01 |
@@ -38,20 +40,67 @@ The registers can be read with the proxy from version 0.8.0. In addition, the pr
 | 0x301a | uInt16LE | PV4 Current            | A   | 0.01 |
 | 0x301b | uInt16LE | PV4 Power              | W   | 0.1  |
 | 0x301c | uInt16LE | AC Daily Energy        | kWh | 0.01 |
-| 0x301d | High16LE | AC Total Energy        | kWh | 0.01 |
-| 0x301e |  Low16LE | (AC Total Energy)      |     |      |
+| 0x301d | uInt32LE | AC Total Energy        | kWh | 0.01 |
 | 0x301f | uInt16LE | PV1 Daily Production   | kWh | 0.01 |
-| 0x3020 | High16LE | PV1 Total Production   | kWh | 0.01 |
-| 0x3021 |  Low16LE | (PV1 Total Production) |     |      |
+| 0x3020 | uInt32LE | PV1 Total Production   | kWh | 0.01 |
 | 0x3022 | uInt16LE | PV2 Daily Production   | kWh | 0.01 |
-| 0x3023 | High16LE | PV2 Total Production   | kWh | 0.01 |
-| 0x3024 |  Low16LE | (PV2 Total Production) |     |      |
+| 0x3023 | uInt32LE | PV2 Total Production   | kWh | 0.01 |
 | 0x3025 | uInt16LE | PV3 Daily Production   | kWh | 0.01 |
-| 0x3026 | High16LE | PV3 Total Production   | kWh | 0.01 |
-| 0x3027 |  Low16LE | (PV3 Total Production) |     |      |
+| 0x3026 | uInt32LE | PV3 Total Production   | kWh | 0.01 |
 | 0x3028 | uInt16LE | PV4 Daily Production   | kWh | 0.01 |
-| 0x3029 | High16LE | PV4 Total Production   | kWh | 0.01 |
-| 0x302a |  Low16LE | (PV4 Total Production) |     |      |
+| 0x3029 | uInt32LE | PV4 Total Production   | kWh | 0.01 |
+
+## MODBUS Register for TSUN 6-in-1 inverters
+
+| Modbus Register | Data-Type | Description | Unit | Ratio |
+|:---|:---:|:---:|:---:|:---:|
+| 0x1000 | String16 | Serial Number          | -   |
+| 0x100a | uInt16LE | Protocol Version BCD coded      | -   |
+| 0x100c | uInt16LE | Version BCD coded      | -   |
+| 0x1100 | uInt16LE | Inverter Status        | -   | -    |
+| 0x1105 | uInt16LE | Event Alarms           | -   | -    |
+| 0x1106 | uInt16LE | Event Faults           | -   | -    |
+| 0x1200 | uInt16LE | Grid Voltage           | V   | 0.1  |
+| 0x1201 | uInt16LE | Grid Current           | A   | 0.01 |
+| 0x1202 | uInt16LE | Current Power          | W   | 0.1  |
+| 0x1209 | uInt16LE | Grid Frequency         | Hz  | 0.01 |
+| 0x1210 | uInt16LE | Rated Power            | W   | 1    |
+| 0x1212 | uInt16LE | AC Daily Energy        | kWh | 0.01 |
+| 0x1213 | uInt32LE | AC Total Energy        | kWh | 0.01 |
+| 0x1216 | uInt16LE | Insulation Impedance RX | - | 0.01 |
+| 0x1217 | uInt16LE | Insulation Impedance RY | - | 0.01 |
+| 0x1218 | uInt16LE | Temperature +40°C      | °C  | 1    |
+| 0x1302 | uInt16LE | PV1 Voltage            | V   | 0.1  |
+| 0x1303 | uInt16LE | PV1 Current            | A   | 0.01 |
+| 0x1304 | uInt16LE | PV1 Power              | W   | 0.1  |
+| 0x1305 | uInt32LE | PV1 Daily Production   | kWh | 0.01 |
+| 0x1307 | uInt32LE | PV1 Total Production   | kWh | 0.01 |
+| 0x1309 | uInt16LE | PV2 Voltage            | V   | 0.1  |
+| 0x130a | uInt16LE | PV2 Current            | A   | 0.01 |
+| 0x130b | uInt16LE | PV2 Power              | W   | 0.1  |
+| 0x130c | uInt32LE | PV2 Daily Production   | kWh | 0.01 |
+| 0x130e | uInt32LE | PV2 Total Production   | kWh | 0.01 |
+| 0x1310 | uInt16LE | PV3 Voltage            | V   | 0.1  |
+| 0x1311 | uInt16LE | PV3 Current            | A   | 0.01 |
+| 0x1312 | uInt16LE | PV3 Power              | W   | 0.1  |
+| 0x1313 | uInt32LE | PV3 Daily Production   | kWh | 0.01 |
+| 0x1315 | uInt32LE | PV3 Total Production   | kWh | 0.01 |
+| 0x1317 | uInt16LE | PV4 Voltage            | V   | 0.1  |
+| 0x1318 | uInt16LE | PV4 Current            | A   | 0.01 |
+| 0x1319 | uInt16LE | PV4 Power              | W   | 0.1  |
+| 0x131a | uInt32LE | PV4 Daily Production   | kWh | 0.01 |
+| 0x131c | uInt32LE | PV4 Total Production   | kWh | 0.01 |
+| 0x131e | uInt16LE | PV5 Voltage            | V   | 0.1  |
+| 0x131f | uInt16LE | PV5 Current            | A   | 0.01 |
+| 0x1320 | uInt16LE | PV5 Power              | W   | 0.1  |
+| 0x1321 | uInt32LE | PV5 Daily Production   | kWh | 0.01 |
+| 0x1323 | uInt32LE | PV5 Total Production   | kWh | 0.01 |
+| 0x1325 | uInt16LE | PV6 Voltage            | V   | 0.1  |
+| 0x1326 | uInt16LE | PV6 Current            | A   | 0.01 |
+| 0x1327 | uInt16LE | PV6 Power              | W   | 0.1  |
+| 0x1328 | uInt32LE | PV6 Daily Production   | kWh | 0.01 |
+| 0x132a | uInt32LE | PV6 Total Production   | kWh | 0.01 |
+| 0x1437 | uInt16LE | Max Design Power       | W   | 1    |
 
 ## MODBUS Register for TSUN batteries
 

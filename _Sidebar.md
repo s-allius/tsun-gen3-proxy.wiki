@@ -18,6 +18,7 @@
 
 * [AT+ commands](AT--commands)
 * [MODBUS](MODBUS-registers)
+* [MODBUS-Scan](MODBUS-scan)
 
 ## Screenshots
 

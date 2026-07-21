@@ -78,6 +78,7 @@ environment | `dev` or `production`;<br>for production we remove unused commands
 SERVICE_NAME | name of the proxy, must not be changed
 VERSION | version string build from the git tag during container build
 LOG_LVL | `DEBUG`, `INFO`, `WARN`, set in container build
+TRACE_LVL | `DEBUG`, `INFO`, `WARN`, set in container build
 
 ## Docker compose environment variables
 
